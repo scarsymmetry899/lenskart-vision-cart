@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { analyzeUploadedPhoto, drawFallbackFace, getLandmarker, measureFace } from '../lib/faceScan';
+import MannequinTryOn from './MannequinTryOn';
 
 function colorHex(name) {
   const map = {
@@ -114,6 +115,7 @@ export default function TryOnStage({
   uploadedImage,
   onMeasured,
   scanning = false,
+  lensTint = 'clear',
 }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -121,7 +123,10 @@ export default function TryOnStage({
   const [status, setStatus] = useState('Preset try-on ready');
   const poseRef = useRef(null);
 
+  const useMannequin = !cameraOn && !uploadedImage;
+
   useEffect(() => {
+    if (useMannequin) return undefined;
     let stream;
     let raf;
     let cancelled = false;
@@ -196,7 +201,7 @@ export default function TryOnStage({
       if (raf) cancelAnimationFrame(raf);
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [cameraOn, portrait, product, uploadedImage, face?.face_width_mm, scanning]);
+  }, [cameraOn, portrait, product, uploadedImage, face?.face_width_mm, scanning, useMannequin]);
 
   useEffect(() => {
     if (!uploadedImage) return undefined;
@@ -225,10 +230,16 @@ export default function TryOnStage({
 
   return (
     <div className="relative h-full min-h-[280px] overflow-hidden bg-obsidian">
-      <video ref={videoRef} className="hidden" playsInline muted />
-      <canvas ref={canvasRef} className="h-full w-full object-cover" />
+      {useMannequin ? (
+        <MannequinTryOn product={product} face={face} lensTint={lensTint} />
+      ) : (
+        <>
+          <video ref={videoRef} className="hidden" playsInline muted />
+          <canvas ref={canvasRef} className="h-full w-full object-cover" />
+        </>
+      )}
       <div className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-obsidian">
-        {status}
+        {useMannequin ? 'Studio mannequin · drag to turn' : status}
       </div>
     </div>
   );

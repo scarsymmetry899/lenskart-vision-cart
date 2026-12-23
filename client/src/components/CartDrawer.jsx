@@ -1,3 +1,16 @@
+function RxField({ label, value, onChange }) {
+  return (
+    <label className="block text-[11px] font-semibold text-slate-500">
+      {label}
+      <input
+        value={value}
+        onChange={onChange}
+        className="mt-1 min-h-11 w-full rounded-xl border px-2 text-sm text-obsidian"
+      />
+    </label>
+  );
+}
+
 export default function CartDrawer({
   open,
   onClose,
@@ -13,6 +26,7 @@ export default function CartDrawer({
   onAdvance,
 }) {
   if (!open) return null;
+  const item = cart.items?.[0];
   return (
     <aside className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md flex-col overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
       <div className="flex items-center justify-between">
@@ -20,22 +34,19 @@ export default function CartDrawer({
         <button type="button" onClick={onClose} className="min-h-11 rounded-xl border px-3 text-sm">Close</button>
       </div>
 
-      <section className="mt-4 space-y-2">
+      <section className="mt-4 space-y-3">
         <p className="text-sm font-semibold">Prescription</p>
-        {['od', 'os'].map((eye) => (
-          <div key={eye} className="grid grid-cols-3 gap-2">
-            {['sph', 'cyl', 'axis'].map((k) => (
-              <input
-                key={k}
-                placeholder={`${eye.toUpperCase()} ${k.toUpperCase()}`}
-                value={rx[eye][k]}
-                onChange={(e) => setRx({ ...rx, [eye]: { ...rx[eye], [k]: e.target.value } })}
-                className="min-h-11 rounded-xl border px-2 text-sm"
-              />
-            ))}
-          </div>
-        ))}
-        <input placeholder="PD mm" value={rx.pd} onChange={(e) => setRx({ ...rx, pd: e.target.value })} className="min-h-11 w-full rounded-xl border px-3 text-sm" />
+        <div className="grid grid-cols-3 gap-2">
+          <RxField label="Right Eye (OD) SPH" value={rx.od.sph} onChange={(e) => setRx({ ...rx, od: { ...rx.od, sph: e.target.value } })} />
+          <RxField label="OD CYL" value={rx.od.cyl} onChange={(e) => setRx({ ...rx, od: { ...rx.od, cyl: e.target.value } })} />
+          <RxField label="OD AXIS" value={rx.od.axis} onChange={(e) => setRx({ ...rx, od: { ...rx.od, axis: e.target.value } })} />
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <RxField label="Left Eye (OS) SPH" value={rx.os.sph} onChange={(e) => setRx({ ...rx, os: { ...rx.os, sph: e.target.value } })} />
+          <RxField label="OS CYL" value={rx.os.cyl} onChange={(e) => setRx({ ...rx, os: { ...rx.os, cyl: e.target.value } })} />
+          <RxField label="OS AXIS" value={rx.os.axis} onChange={(e) => setRx({ ...rx, os: { ...rx.os, axis: e.target.value } })} />
+        </div>
+        <RxField label="PD (mm)" value={rx.pd} onChange={(e) => setRx({ ...rx, pd: e.target.value })} />
         <button type="button" onClick={onUnknownPower} className="min-h-11 w-full rounded-xl border px-3 text-sm">
           I don't know my power
         </button>
@@ -52,18 +63,23 @@ export default function CartDrawer({
       )}
 
       <section className="mt-5 space-y-2">
-        {cart.items?.length ? cart.items.map((item) => (
-          <div key={item.product_id} className="rounded-2xl bg-porcelain p-3 text-sm">
-            <p className="font-semibold">{item.product_name}</p>
-            <p>{item.lens?.name} · ETA {item.delivery_sla_days}d · {item.city}</p>
-            <p className="font-mono">Frame ₹{item.frame_price} + Lens ₹{item.lens_price} = ₹{item.line_total}</p>
-          </div>
-        )) : <p className="text-sm text-slate-500">Cart is empty. Add a verified frame after power is known.</p>}
-        {cart.items?.length > 0 && (
+        {item ? (
           <>
-            <p className="font-semibold">Total ₹{cart.total}</p>
-            <span className="badge-verified">Zero Surprise Fees Verified · no Gold · no ₹199 fitting fee</span>
+            <div className="rounded-2xl bg-porcelain p-3 text-sm">
+              <p className="font-semibold">{item.product_name}</p>
+              <p>{item.lens?.name} · ETA {item.delivery_sla_days}d · {item.city}</p>
+            </div>
+            <dl className="space-y-1 rounded-2xl border p-3 text-sm">
+              <div className="flex justify-between"><dt>Frame</dt><dd>₹{item.frame_price}</dd></div>
+              <div className="flex justify-between"><dt>Lens</dt><dd>₹{item.lens_price}</dd></div>
+              <div className="flex justify-between"><dt>Fitting Fee</dt><dd>₹0</dd></div>
+              <div className="flex justify-between"><dt>Gold Membership</dt><dd>₹0</dd></div>
+              <div className="flex justify-between font-semibold"><dt>Total</dt><dd>₹{cart.total}</dd></div>
+            </dl>
+            <span className="badge-verified">Zero Surprise Fees Verified</span>
           </>
+        ) : (
+          <p className="text-sm text-slate-500">Cart is empty. Add a verified frame after power is known.</p>
         )}
       </section>
 

@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { buildGlasses, webglAvailable } from '../lib/glasses3d';
+import { applyStudioEnvironment, buildGlasses, webglAvailable } from '../lib/glasses3d';
 
-export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
+export default function Frame3DViewer({
+  product,
+  lensTint = 'clear',
+  onTint,
+  fitBadge,
+}) {
   const mountRef = useRef(null);
+  const resetRef = useRef(null);
   const [showDims, setShowDims] = useState(true);
-  const [pins, setPins] = useState([]);
   const [fallback, setFallback] = useState(!webglAvailable());
 
   useEffect(() => {
@@ -15,9 +20,10 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
     const width = mount.clientWidth || 640;
     const height = mount.clientHeight || 420;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#070B24');
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
-    camera.position.set(0, 0.2, 24);
+    scene.background = new THREE.Color('#0b1020');
+    scene.fog = new THREE.Fog('#0b1020', 18, 36);
+    const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 100);
+    camera.position.set(0.2, 0.55, 16.5);
 
     let renderer;
     try {
@@ -31,53 +37,55 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.localClippingEnabled = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
     mount.appendChild(renderer.domElement);
+    applyStudioEnvironment(renderer, scene);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
-    key.position.set(5, 7, 9);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    const key = new THREE.DirectionalLight(0xfff6ea, 2.1);
+    key.position.set(6, 8, 7);
+    key.castShadow = true;
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdbeafe, 1.1);
-    fill.position.set(-4, 2, 6);
+    const fill = new THREE.DirectionalLight(0xffd7b0, 0.85);
+    fill.position.set(-5, 2, 5);
     scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffffff, 1.8);
-    rim.position.set(-6, 3, -7);
+    const rim = new THREE.DirectionalLight(0x9ad7ff, 1.6);
+    rim.position.set(-3, 4, -8);
     scene.add(rim);
-    const point = new THREE.PointLight(0x9be7ee, 2.2, 36);
-    point.position.set(0, 3, 8);
-    scene.add(point);
-    const spot = new THREE.SpotLight(0xffffff, 2.6, 48, Math.PI / 5, 0.45);
-    spot.position.set(0, 8, 10);
-    spot.target.position.set(0, 0, 0);
-    scene.add(spot);
-    scene.add(spot.target);
 
-    const backdrop = new THREE.Mesh(
-      new THREE.CircleGeometry(9, 48),
-      new THREE.MeshBasicMaterial({ color: '#1b2758' }),
-    );
-    backdrop.position.z = -6;
-    scene.add(backdrop);
-
-    const { group, anchors } = buildGlasses(product, lensTint);
-    group.scale.setScalar(0.92);
+    const { group } = buildGlasses(product, lensTint);
+    group.scale.setScalar(0.78);
     scene.add(group);
 
     const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(7, 48),
-      new THREE.MeshPhysicalMaterial({ color: '#0f1738', roughness: 0.8, metalness: 0.1 }),
+      new THREE.CircleGeometry(8, 64),
+      new THREE.MeshPhysicalMaterial({
+        color: '#151c2c',
+        roughness: 0.28,
+        metalness: 0.2,
+        clearcoat: 0.4,
+      }),
     );
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -3.2;
+    floor.position.y = -3.4;
+    floor.scale.setScalar(0.72);
+    floor.receiveShadow = true;
     scene.add(floor);
 
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let rotY = 0.35;
-    let rotX = 0.12;
+    let rotY = 0.42;
+    let rotX = 0.08;
     let auto = true;
+    const defaults = { rotY: 0.42, rotX: 0.08 };
+
+    resetRef.current = () => {
+      rotY = defaults.rotY;
+      rotX = defaults.rotX;
+      auto = true;
+    };
 
     const onDown = (e) => {
       dragging = true;
@@ -88,8 +96,7 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
     const onMove = (e) => {
       if (!dragging) return;
       rotY += (e.clientX - lastX) * 0.01;
-      rotX += (e.clientY - lastY) * 0.008;
-      rotX = Math.max(-0.7, Math.min(0.7, rotX));
+      rotX = Math.max(-0.55, Math.min(0.55, rotX + (e.clientY - lastY) * 0.008));
       lastX = e.clientX;
       lastY = e.clientY;
     };
@@ -100,38 +107,12 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
 
-    const project = (vec) => {
-      const p = vec.clone().applyMatrix4(group.matrixWorld).project(camera);
-      return {
-        x: (p.x * 0.5 + 0.5) * width,
-        y: (-p.y * 0.5 + 0.5) * height,
-      };
-    };
-
     let raf;
-    let frame = 0;
     const tick = () => {
-      frame += 1;
-      if (auto) rotY += 0.006;
+      if (auto) rotY += 0.005;
       group.rotation.y = rotY;
       group.rotation.x = rotX;
-      group.updateMatrixWorld();
       renderer.render(scene, camera);
-      if (showDims && frame % 4 === 0) {
-        const delta = face && product.frame_width_mm
-          ? product.frame_width_mm - face.face_width_mm
-          : null;
-        setPins([
-          { id: 'lens', label: `Lens ${product.lens_width_mm} mm`, ...project(anchors.lens) },
-          { id: 'bridge', label: `Bridge ${product.bridge_mm} mm`, ...project(anchors.bridge) },
-          { id: 'temple', label: `Temple ${product.temple_length_mm} mm`, ...project(anchors.temple) },
-          {
-            id: 'fit',
-            label: delta == null ? `${product.frame_width_mm} mm width` : `Fit ${delta > 0 ? '+' : ''}${delta} mm`,
-            ...project(anchors.fit),
-          },
-        ]);
-      }
       raf = requestAnimationFrame(tick);
     };
     tick();
@@ -152,7 +133,7 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
       window.removeEventListener('pointerup', onUp);
       renderer.domElement.removeEventListener('pointerdown', onDown);
       renderer.dispose();
-      mount.removeChild(renderer.domElement);
+      if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
       scene.traverse((obj) => {
         obj.geometry?.dispose?.();
         if (obj.material) {
@@ -161,44 +142,54 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
         }
       });
     };
-  }, [product?.product_id, face?.face_width_mm, lensTint, showDims, fallback]);
+  }, [product?.product_id, lensTint, fallback]);
 
   if (!product) {
     return (
-      <div className="flex h-full min-h-[280px] items-center justify-center bg-obsidian text-white/70">
-        Select a frame to open the 3D studio
+      <div className="flex h-full items-center justify-center bg-obsidian text-white/70">
+        Loading the 3D studio…
       </div>
     );
   }
 
   if (fallback) {
     return (
-      <div className="flex h-full min-h-[280px] flex-col items-center justify-center bg-obsidian p-6 text-white">
-        <img src={product.image_url} alt={product.product_name} className="h-40 object-contain" />
+      <div className="flex h-full flex-col items-center justify-center bg-obsidian p-6 text-white">
+        <img src={product.image_url} alt={product.product_name} className="h-36 object-contain" />
         <p className="mt-3 text-sm text-white/70">WebGL unavailable · showing studio fallback</p>
       </div>
     );
   }
 
   return (
-    <div className="relative h-full min-h-[280px] overflow-hidden bg-obsidian">
-      <div ref={mountRef} className="h-full min-h-[280px] w-full cursor-grab active:cursor-grabbing" />
-      {showDims && pins.map((pin) => (
-        <div
-          key={pin.id}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-white/10 px-2 py-1 font-mono text-[10px] text-white backdrop-blur"
-          style={{ left: pin.x, top: pin.y }}
-        >
-          {pin.label}
+    <div className="relative h-full overflow-hidden bg-obsidian">
+      <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+      {showDims && (
+        <div className="pointer-events-none absolute left-3 right-3 top-3 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-center font-mono text-[11px] text-white backdrop-blur">
+          Lens {product.lens_width_mm}mm · Bridge {product.bridge_mm}mm · Temple {product.temple_length_mm}mm
         </div>
-      ))}
-      <button
-        type="button"
-        onClick={() => setShowDims((v) => !v)}
-        className="absolute bottom-3 right-3 rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur"
-      >
-        {showDims ? 'Hide dimensions' : 'Show dimensions'}
-      </button>
+      )}
+      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2">
+        {fitBadge && (
+          <span className="rounded-full bg-white/90 px-3 py-2 text-xs font-semibold text-obsidian">{fitBadge}</span>
+        )}
+        {['clear', 'blue-cut', 'polarised'].map((tint) => (
+          <button
+            key={tint}
+            type="button"
+            onClick={() => onTint?.(tint)}
+            className={`rounded-full px-3 py-2 text-xs font-semibold ${lensTint === tint ? 'bg-cyan text-obsidian' : 'bg-white/15 text-white'}`}
+          >
+            {tint === 'blue-cut' ? 'Blue-Cut' : tint === 'polarised' ? 'Polarised' : 'Clear'}
+          </button>
+        ))}
+        <button type="button" onClick={() => setShowDims((v) => !v)} className="rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white">
+          {showDims ? 'Dimensions' : 'Show specs'}
+        </button>
+        <button type="button" onClick={() => resetRef.current?.()} className="rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white">
+          Reset View
+        </button>
+      </div>
     </div>
   );
 }
