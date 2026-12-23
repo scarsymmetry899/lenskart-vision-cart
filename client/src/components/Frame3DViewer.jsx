@@ -7,6 +7,7 @@ export default function Frame3DViewer({
   lensTint = 'clear',
   onTint,
   fitBadge,
+  fitTone = 'pending',
 }) {
   const mountRef = useRef(null);
   const resetRef = useRef(null);
@@ -23,7 +24,7 @@ export default function Frame3DViewer({
     scene.background = new THREE.Color('#0b1020');
     scene.fog = new THREE.Fog('#0b1020', 18, 36);
     const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 100);
-    camera.position.set(0.2, 0.55, 16.5);
+    camera.position.set(0.2, 0.55, width < 480 ? 20.5 : 16.5);
 
     let renderer;
     try {
@@ -121,13 +122,17 @@ export default function Frame3DViewer({
       const w = mount.clientWidth || width;
       const h = mount.clientHeight || height;
       camera.aspect = w / h;
+      camera.position.z = w < 480 ? 20.5 : 16.5;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(onResize) : null;
+    observer?.observe(mount);
 
     return () => {
       cancelAnimationFrame(raf);
+      observer?.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
@@ -162,16 +167,18 @@ export default function Frame3DViewer({
   }
 
   return (
-    <div className="relative h-full overflow-hidden bg-obsidian">
-      <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
-      {showDims && (
-        <div className="pointer-events-none absolute left-3 right-3 top-3 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-center font-mono text-[11px] text-white backdrop-blur">
-          Lens {product.lens_width_mm}mm · Bridge {product.bridge_mm}mm · Temple {product.temple_length_mm}mm
-        </div>
-      )}
-      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2">
+    <div className="flex h-full flex-col overflow-hidden bg-obsidian">
+      <div className="relative min-h-0 flex-1">
+        <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+        {showDims && (
+          <div className="pointer-events-none absolute left-3 right-3 top-3 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-center font-mono text-[11px] text-white backdrop-blur">
+            Lens {product.lens_width_mm}mm · Bridge {product.bridge_mm}mm · Temple {product.temple_length_mm}mm
+          </div>
+        )}
+      </div>
+      <div className="flex flex-wrap items-center gap-2 border-t border-white/10 bg-obsidian px-3 py-3">
         {fitBadge && (
-          <span className="rounded-full bg-white/90 px-3 py-2 text-xs font-semibold text-obsidian">{fitBadge}</span>
+          <span className={`rounded-full px-3 py-2 text-xs font-semibold ${fitTone === 'outside' ? 'bg-amber-100 text-amber-900' : fitTone === 'window' ? 'bg-cyan text-obsidian' : 'bg-emerald-100 text-emerald-800'}`}>{fitBadge}</span>
         )}
         {['clear', 'blue-cut', 'polarised'].map((tint) => (
           <button

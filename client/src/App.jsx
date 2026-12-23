@@ -4,6 +4,7 @@ import { analyzeUploadedPhoto } from './lib/faceScan';
 import CartDrawer from './components/CartDrawer';
 import FrameCard from './components/FrameCard';
 import Inspector from './components/Inspector';
+import { fitStatus, fitToneClass, stageFitLabel } from './lib/fitLabel';
 const Frame3DViewer = lazy(() => import('./components/Frame3DViewer'));
 const TryOnStage = lazy(() => import('./components/TryOnStage'));
 
@@ -55,6 +56,8 @@ export default function App() {
   const [lensTint, setLensTint] = useState('clear');
   const chatListRef = useRef(null);
   const recogRef = useRef(null);
+  const selectedRef = useRef(null);
+  const faceRef = useRef(null);
   const [cities, setCities] = useState(CITIES.map((c) => ({ city: c, store_count: 1, home_eye_test: true })));
 
   const portrait = useMemo(
@@ -78,7 +81,9 @@ export default function App() {
       setHealth(await api.health());
       const preset = (boot.face_profiles || []).find((p) => p.id === 'preset-medium-oval') || boot.face_profiles?.[0];
       if (preset) {
-        setFace({ ...preset, source: 'preset' });
+        const initialFace = { ...preset, source: 'preset' };
+        faceRef.current = initialFace;
+        setFace(initialFace);
         const data = await api.face({
           sessionId: boot.sessionId,
           presetId: preset.id,
@@ -91,9 +96,17 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  useEffect(() => {
+    faceRef.current = face;
+  }, [face]);
+
+  useEffect(() => {
     const el = chatListRef.current;
-    if (!el || messages.length < 2) return;
-    el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    el.scrollTop = messages.length <= 1 ? 0 : el.scrollHeight;
   }, [messages]);
 
   function speak(text) {
@@ -109,8 +122,25 @@ export default function App() {
       setMessages((m) => [...m, { role: 'assistant', text: data.reply }]);
       speak(data.reply);
     }
-    if (data.frames) setFrames(data.frames);
-    if (data.frames?.[0] && !selected) setSelected(data.frames[0]);
+    if (data.frames) {
+      setFrames(data.frames);
+      const top = data.frames[0];
+      const current = selectedRef.current;
+      const faceWidth = faceRef.current?.face_width_mm;
+      const stillListed = current && data.frames.some((frame) => frame.product_id === current.product_id);
+      const delta = current && faceWidth != null ? current.frame_width_mm - faceWidth : null;
+      const outside = delta != null && Math.abs(delta) > 5;
+      if (top && (!current || !stillListed || outside)) {
+        selectedRef.current = top;
+        setSelected(top);
+      } else if (stillListed) {
+        const refreshed = data.frames.find((frame) => frame.product_id === current.product_id);
+        if (refreshed) {
+          selectedRef.current = refreshed;
+          setSelected(refreshed);
+        }
+      }
+    }
     if (data.cart) {
       setCart(data.cart);
       if (data.cart.items?.length) setCartOpen(true);
@@ -144,10 +174,16 @@ export default function App() {
         city,
         prescription: parsedRx(),
       });
-      if (nextFace) setFace(nextFace);
-      else if (nextPreset) {
+      if (nextFace) {
+        faceRef.current = nextFace;
+        setFace(nextFace);
+      } else if (nextPreset) {
         const preset = profiles.find((p) => p.id === nextPreset);
-        if (preset) setFace({ ...preset, source: 'preset' });
+        if (preset) {
+          const next = { ...preset, source: 'preset' };
+          faceRef.current = next;
+          setFace(next);
+        }
       }
       applyTurn(data);
     } finally {
@@ -163,6 +199,25 @@ export default function App() {
       pd: rx.pd ? Number(rx.pd) : face?.pd_mm,
       issued_on: rx.issued_on,
     };
+  }
+
+  async function applyVibe(nextVibe) {
+    setVibe(nextVibe);
+    if (!sessionId) return;
+    setBusy(true);
+    try {
+      const data = await api.chat({
+        sessionId,
+        message: `${nextVibe} frames`,
+        city,
+        styleVibe: nextVibe,
+        prescription: parsedRx(),
+        face,
+      });
+      applyTurn(data);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function sendChat(text = input) {
@@ -249,9 +304,9 @@ export default function App() {
     }
   }
 
-  const fitBadge = selected && face
-    ? `${selected.frame_width_mm}mm frame · ${selected.frame_width_mm - face.face_width_mm}mm ${Math.abs(selected.frame_width_mm - face.face_width_mm) <= 1 ? 'Exact Fit' : 'in window'}`
-    : 'Scan or pick a preset to unlock true-size fit';
+  const fitDelta = selected && face ? selected.frame_width_mm - face.face_width_mm : null;
+  const fitMeta = fitStatus(fitDelta);
+  const fitBadge = selected && face ? stageFitLabel(selected.frame_width_mm, face.face_width_mm) : 'Scan or pick a preset to unlock true-size fit';
 
   const journeyStep = cart.items?.length ? 4 : (rx.od.sph || pendingHitl) ? 3 : selected ? 2 : 1;
   const journey = [
@@ -313,7 +368,7 @@ export default function App() {
                       setStageMode(id);
                       if (id !== 'scan') setCameraOn(false);
                     }}
-                    className={`min-h-11 flex-1 rounded-full text-sm font-semibold ${stageMode === id ? 'bg-obsidian text-white' : 'text-slate-600'}`}
+                    className={`min-h-11 flex-1 whitespace-nowrap rounded-full px-1 text-[11px] font-semibold sm:px-3 sm:text-sm ${stageMode === id ? 'bg-obsidian text-white' : 'text-slate-600'}`}
                   >
                     {label}
                   </button>
@@ -329,10 +384,10 @@ export default function App() {
             </div>
 
             <div className="relative overflow-hidden rounded-[28px] bg-obsidian shadow-xl">
-              <div className="h-[380px]">
+              <div className={stageMode === '3d' ? 'h-[460px] sm:h-[500px]' : 'h-[380px]'}>
                 {stageMode === '3d' ? (
                   <Suspense fallback={<div className="flex h-full items-center justify-center text-white/70">Loading 3D studio…</div>}>
-                    <Frame3DViewer product={selected} lensTint={lensTint} onTint={setLensTint} fitBadge={fitBadge} />
+                    <Frame3DViewer product={selected} lensTint={lensTint} onTint={setLensTint} fitBadge={fitBadge} fitTone={fitMeta.tone} />
                   </Suspense>
                 ) : (
                   <Suspense fallback={<div className="flex h-full items-center justify-center text-white/70">Loading try-on…</div>}>
@@ -356,7 +411,7 @@ export default function App() {
               </div>
               {stageMode !== '3d' && (
                 <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-white/90 px-3 py-2 text-xs font-semibold text-obsidian">{fitBadge}</span>
+                  <span className={`${fitToneClass(fitMeta.tone)} bg-white/90`}>{fitBadge}</span>
                 </div>
               )}
             </div>
@@ -383,7 +438,7 @@ export default function App() {
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {VIBES.map((v) => (
-                  <button key={v} type="button" onClick={() => setVibe(v)} className={`min-h-11 rounded-full px-3 text-xs font-semibold ${vibe === v ? 'bg-obsidian text-white' : 'bg-slate-100'}`}>
+                  <button key={v} type="button" onClick={() => applyVibe(v)} className={`min-h-11 rounded-full px-3 text-xs font-semibold ${vibe === v ? 'bg-obsidian text-white' : 'bg-slate-100'}`}>
                     {v}
                   </button>
                 ))}
@@ -401,7 +456,7 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <div ref={chatListRef} className="mt-3 max-h-[280px] space-y-3 overflow-y-auto rounded-2xl bg-porcelain p-3">
+            <div ref={chatListRef} className="mt-3 max-h-[320px] space-y-3 overflow-y-auto rounded-2xl bg-porcelain px-3 pb-3 pt-4">
               {messages.length === 0 && (
                 <p className="text-sm leading-6 text-slate-500">Ask in English or Hinglish. Try a prompt chip below.</p>
               )}

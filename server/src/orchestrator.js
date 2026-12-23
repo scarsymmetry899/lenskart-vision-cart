@@ -196,7 +196,8 @@ async function runTurn(session, payload = {}) {
         lens: rxSkill.output.lens,
       });
       session.economics.gemini_model = enhanced?.model_tier || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-      if (enhanced?.ok && enhanced.text) {
+      const storeVisit = enhanced?.text && /\b(visit|come to|go to|stop by)\b[\s\S]{0,48}\b(store|stores|showroom|outlet)\b/i.test(enhanced.text);
+      if (enhanced?.ok && enhanced.text && !storeVisit) {
         session.economics.gemini_calls = Number(session.economics.gemini_calls || 0) + 1;
         session.economics.gemini_live = true;
         reply = `${enhanced.text} ${reply}`;

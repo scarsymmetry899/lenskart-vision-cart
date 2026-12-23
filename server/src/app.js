@@ -226,12 +226,14 @@ function createApp() {
     res.json({ ok: true, entry, count: captured.length });
   });
 
+  const publicDir = path.join(ROOT, 'public');
   const clientDist = path.join(ROOT, 'client', 'dist');
-  if (fs.existsSync(clientDist)) {
-    app.use(express.static(clientDist));
+  const staticDir = fs.existsSync(path.join(publicDir, 'index.html')) ? publicDir : clientDist;
+  if (fs.existsSync(path.join(staticDir, 'index.html'))) {
+    app.use(express.static(staticDir));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api/')) return next();
-      res.sendFile(path.join(clientDist, 'index.html'));
+      res.sendFile(path.join(staticDir, 'index.html'));
     });
   }
 

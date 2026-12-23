@@ -26,11 +26,17 @@ function isExactFit(frameWidthMm, faceWidthMm, windowMm = 5) {
   return Math.abs(fitDelta(frameWidthMm, faceWidthMm)) <= windowMm;
 }
 
-function fitBadge(frameWidthMm, faceWidthMm) {
-  const delta = fitDelta(frameWidthMm, faceWidthMm);
-  const sign = delta > 0 ? `+${delta}` : `${delta}`;
-  const label = Math.abs(delta) <= 1 ? 'exact fit' : Math.abs(delta) <= 5 ? 'in window' : 'out of fit';
-  return `${frameWidthMm} mm frame on ${faceWidthMm} mm face · ${sign} mm ${label}`;
+function fitStatusLabel(delta) {
+  const abs = Math.abs(delta);
+  const signed = delta > 0 ? `+${delta}mm` : `${delta}mm`;
+  if (abs <= 2) return delta === 0 ? '0mm Exact Fit' : `${signed} Exact Fit`;
+  if (abs <= 5) return `${signed} In Fit Window`;
+  return `${signed} Outside ±5mm Fit`;
 }
 
-module.exports = { HARMONY, sizeBand, recommendedShapes, fitDelta, isExactFit, fitBadge };
+function fitBadge(frameWidthMm, faceWidthMm) {
+  const delta = fitDelta(frameWidthMm, faceWidthMm);
+  return `${frameWidthMm} mm frame on ${faceWidthMm} mm face · ${fitStatusLabel(delta)}`;
+}
+
+module.exports = { HARMONY, sizeBand, recommendedShapes, fitDelta, isExactFit, fitBadge, fitStatusLabel };

@@ -43,7 +43,9 @@ function indexStock(stock) {
 }
 
 function loadCatalog() {
-  const demo = JSON.parse(fs.readFileSync(DEMO_CATALOG, 'utf8'));
+  const demo = fs.existsSync(DEMO_CATALOG)
+    ? JSON.parse(fs.readFileSync(DEMO_CATALOG, 'utf8'))
+    : require('../../data/demo_catalog.json');
   const localDir = config.LOCAL_DATA_DIR;
   const localCatalog = readJsonIfExists(path.join(localDir, 'catalog.json'));
   const localStores = readJsonIfExists(path.join(localDir, 'stores.json'));
