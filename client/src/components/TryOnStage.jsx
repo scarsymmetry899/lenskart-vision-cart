@@ -224,7 +224,7 @@ export default function TryOnStage({
   }, [uploadedImage]);
 
   return (
-    <div className="relative h-full min-h-[360px] overflow-hidden bg-obsidian">
+    <div className="relative h-full min-h-[280px] overflow-hidden bg-obsidian">
       <video ref={videoRef} className="hidden" playsInline muted />
       <canvas ref={canvasRef} className="h-full w-full object-cover" />
       <div className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-obsidian">

@@ -5,6 +5,23 @@ const { isExactFit, fitDelta, fitBadge, recommendedShapes } = require('../harmon
 const { productMatchesColor, colorMatchScore } = require('../colors');
 const { estimateLensPrice } = require('../lensEstimate');
 
+function isSunglass(product) {
+  const blob = [
+    product.product_type,
+    product.category,
+    product.classification,
+    product.frame_type,
+    product.product_name,
+    product.collection,
+  ].join(' ').toLowerCase();
+  return /sunglass|sun glass|\bshades\b/.test(blob);
+}
+
+function wantsSunglasses(intent = {}) {
+  const text = `${intent.raw || ''} ${intent.normalized || ''}`.toLowerCase();
+  return intent.lensType === 'polarised' || /sunglass|shades|polarised|polarized/.test(text);
+}
+
 function matchesDimensions(product, dims) {
   if (!dims) return true;
   return (
@@ -17,6 +34,7 @@ function matchesDimensions(product, dims) {
 function scoreProduct(product, { face, shapes, intent, vibe, city, catalog, budget, lensPrice, color }) {
   const reasons = [];
   let score = 0;
+  if (!wantsSunglasses(intent) && isSunglass(product)) return null;
   if (face) {
     const delta = Math.abs(fitDelta(product.frame_width_mm, face.face_width_mm));
     if (!isExactFit(product.frame_width_mm, face.face_width_mm)) return null;

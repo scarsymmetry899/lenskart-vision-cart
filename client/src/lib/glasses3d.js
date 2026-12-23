@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 const COLOR_HEX = {
-  Black: '#1a1a1a',
+  Black: '#2a2a2a',
   Tortoise: '#8a4b2f',
   Gunmetal: '#5b6470',
   Gold: '#c6a15b',
@@ -56,24 +56,25 @@ function materialFor(product) {
 }
 
 function lensMaterial(tint = 'clear') {
+  const dark = tint === 'polarised' || tint === 'sun';
   const colors = {
-    clear: '#d7f6f8',
-    'blue-cut': '#cfe8ff',
-    polarised: '#9aa7b2',
-    sun: '#6b7280',
+    clear: '#f4fdff',
+    'blue-cut': '#e7f4ff',
+    polarised: '#3f4b57',
+    sun: '#2f3842',
   };
   return new THREE.MeshPhysicalMaterial({
     color: colors[tint] || colors.clear,
     metalness: 0,
-    roughness: 0.04,
-    transmission: tint === 'polarised' || tint === 'sun' ? 0.35 : 0.86,
-    thickness: 0.35,
+    roughness: 0.03,
+    transmission: dark ? 0.18 : 0.48,
+    thickness: 0.32,
     transparent: true,
-    opacity: 0.72,
+    opacity: dark ? 0.88 : 0.78,
     ior: 1.5,
     clearcoat: 1,
-    clearcoatRoughness: 0.05,
-    reflectivity: 0.6,
+    clearcoatRoughness: 0.04,
+    reflectivity: 0.7,
   });
 }
 
@@ -83,14 +84,14 @@ function lensShape(shape, w, h) {
   const hh = h / 2;
   const kind = String(shape || 'Rectangle');
   if (kind === 'Round') {
-    s.absellipse(0, 0, hw, hw * 0.96, 0, Math.PI * 2);
+    s.absarc(0, 0, hw, 0, Math.PI * 2);
   } else if (kind === 'Oval') {
     s.absellipse(0, 0, hw, hh, 0, Math.PI * 2);
   } else if (kind === 'Cat Eye') {
-    s.moveTo(-hw, -hh * 0.15);
-    s.quadraticCurveTo(-hw * 0.2, hh * 1.15, hw * 0.95, hh * 0.55);
-    s.quadraticCurveTo(hw * 1.05, -hh * 0.1, hw * 0.35, -hh);
-    s.quadraticCurveTo(-hw * 0.4, -hh * 1.05, -hw, -hh * 0.15);
+    s.moveTo(-hw * 0.95, -hh * 0.05);
+    s.quadraticCurveTo(-hw * 0.15, hh * 1.35, hw * 1.05, hh * 0.72);
+    s.quadraticCurveTo(hw * 1.12, -hh * 0.05, hw * 0.28, -hh);
+    s.quadraticCurveTo(-hw * 0.45, -hh * 1.08, -hw * 0.95, -hh * 0.05);
   } else if (kind === 'Aviator') {
     s.moveTo(-hw * 0.85, hh * 0.55);
     s.quadraticCurveTo(0, hh * 0.95, hw * 0.9, hh * 0.35);
@@ -160,27 +161,41 @@ export function buildGlasses(product = {}, lensTint = 'clear') {
     lens.position.z = 0.04;
     eye.add(lens);
 
-    if (rim !== 'Rimless') {
+    if (rim === 'Rimless') {
+      const edge = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(lensShape(product.frame_shape, lensW + 0.06, lensH + 0.06), {
+          depth: 0.035, bevelEnabled: false, curveSegments: 24,
+        }),
+        new THREE.MeshPhysicalMaterial({
+          color: '#dbeafe',
+          transparent: true,
+          opacity: 0.35,
+          roughness: 0.1,
+          metalness: 0.1,
+        }),
+      );
+      edge.position.z = -0.01;
+      eye.add(edge);
+    }
+
+    if (rim === 'Full Rim' || rim === 'Half Rim') {
       const outer = lensShape(product.frame_shape, lensW + 0.38, lensH + 0.38);
       const hole = lensShape(product.frame_shape, lensW - 0.08, lensH - 0.08);
       outer.holes.push(hole);
-      const rimMesh = new THREE.Mesh(rimFromShape(outer, rim === 'Half Rim' ? 0.16 : 0.28, 0.04), frameMat);
-      rimMesh.position.z = -0.08;
+      const rimMat = frameMat.clone();
       if (rim === 'Half Rim') {
-        rimMesh.scale.y = 0.55;
-        rimMesh.position.y = lensH * 0.22;
+        rimMat.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.02)];
+        rimMat.clipShadows = true;
       }
+      const rimMesh = new THREE.Mesh(rimFromShape(outer, rim === 'Half Rim' ? 0.18 : 0.28, 0.04), rimMat);
+      rimMesh.position.z = -0.08;
       eye.add(rimMesh);
-    } else {
-      const edge = new THREE.Mesh(
-        new THREE.ExtrudeGeometry(lensShape(product.frame_shape, lensW + 0.08, lensH + 0.08), {
-          depth: 0.05, bevelEnabled: false, curveSegments: 20,
-        }),
-        frameMat,
-      );
-      edge.position.z = -0.02;
-      eye.add(edge);
     }
+
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 10), frameMat);
+    screw.rotation.z = Math.PI / 2;
+    screw.position.set(side * (lensW / 2 + 0.08), 0.08, 0.02);
+    eye.add(screw);
 
     const templeMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(0.09, 0.07, temple, 10),
@@ -203,6 +218,16 @@ export function buildGlasses(product = {}, lensTint = 'clear') {
   bridgeMesh.rotation.z = Math.PI / 2;
   bridgeMesh.position.set(0, lensH * 0.12, 0.02);
   group.add(bridgeMesh);
+
+  if (String(product.frame_shape) === 'Aviator') {
+    const topBridge = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.06, 0.06, bridge + 0.55, 10),
+      frameMat,
+    );
+    topBridge.rotation.z = Math.PI / 2;
+    topBridge.position.set(0, lensH * 0.42, 0.04);
+    group.add(topBridge);
+  }
 
   const anchors = {
     lens: new THREE.Vector3(-cx, lensH * 0.55, 0.2),

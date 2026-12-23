@@ -55,6 +55,40 @@ describe('skills', () => {
     }
   });
 
+  it('excludes sunglasses unless the shopper asks for them', async () => {
+    const mixed = {
+      ...catalog,
+      products: [
+        ...catalog.products,
+        {
+          product_id: 'SUN1',
+          product_name: 'Air Sunglass Aviator',
+          brand_name: 'Lenskart Air',
+          frame_shape: 'Aviator',
+          rim_type: 'Full Rim',
+          frame_material: 'Acetate',
+          frame_color: 'Black',
+          frame_width_mm: 135,
+          lens_width_mm: 55,
+          bridge_mm: 18,
+          temple_length_mm: 140,
+          price: 1499,
+          product_type: 'Sunglasses',
+          style_vibes: ['Sporty Light'],
+        },
+      ],
+      stockMode: catalog.stockMode,
+    };
+    const glasses = await catalogRetrievalSkill({ catalog: mixed, face, intent: { city: 'Mumbai' } });
+    assert.equal(glasses.output.candidates.some((c) => c.product_id === 'SUN1'), false);
+    const shades = await catalogRetrievalSkill({
+      catalog: mixed,
+      face,
+      intent: { city: 'Mumbai', raw: 'show sunglasses', normalized: 'show sunglasses', lensType: 'polarised' },
+    });
+    assert.equal(shades.output.candidates.some((c) => c.product_id === 'SUN1'), true);
+  });
+
   it('selects high-index for |SPH| >= 4', async () => {
     const r = await prescriptionLensSkill({
       prescription: { od: { sph: -4.5, cyl: 0, axis: 0 }, os: { sph: -4, cyl: 0, axis: 0 }, pd: 62, issued_on: '2026-06-01' },

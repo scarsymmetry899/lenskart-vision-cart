@@ -77,6 +77,17 @@ export default function App() {
       setGraph(boot.graph);
       if (boot.cities?.length) setCities(boot.cities);
       setHealth(await api.health());
+      const preset = (boot.face_profiles || []).find((p) => p.id === 'preset-medium-oval') || boot.face_profiles?.[0];
+      if (preset) {
+        setFace({ ...preset, source: 'preset' });
+        const data = await api.face({
+          sessionId: boot.sessionId,
+          presetId: preset.id,
+          styleVibe: 'Minimalist',
+          city: 'Pune',
+        });
+        applyTurn(data);
+      }
     })();
   }, []);
 
@@ -248,10 +259,10 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-white/40 bg-white/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-obsidian text-sm font-semibold text-white">FC</div>
-            <div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-obsidian text-sm font-semibold text-white">FC</div>
+            <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan">Optical Studio</p>
-              <h1 className="text-xl font-semibold">FitCart AI</h1>
+              <h1 className="whitespace-nowrap text-xl font-semibold">FitCart AI</h1>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
@@ -297,7 +308,7 @@ export default function App() {
           </div>
 
           <div className="relative overflow-hidden rounded-[28px] bg-obsidian shadow-xl">
-            <div className="h-[420px]">
+            <div className="h-[340px]">
               {stageMode === '3d' ? (
                 <Suspense fallback={<div className="flex h-full items-center justify-center text-white/70">Loading 3D studio…</div>}>
                   <Frame3DViewer product={selected} face={face} lensTint={lensTint} />
@@ -397,7 +408,7 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <div ref={chatListRef} className="mt-3 max-h-[280px] space-y-3 overflow-y-auto rounded-2xl bg-porcelain p-3">
+            <div ref={chatListRef} className="mt-3 max-h-[150px] space-y-3 overflow-y-auto rounded-2xl bg-porcelain p-3">
               {messages.length === 0 && (
                 <p className="text-sm text-slate-500">Ask in English or Hinglish. Try a prompt chip below.</p>
               )}
@@ -407,7 +418,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {PROMPTS.map((p) => (
                 <button key={p} type="button" onClick={() => sendChat(p)} className="rounded-full bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600">
                   {p}

@@ -29,15 +29,36 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.localClippingEnabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const key = new THREE.DirectionalLight(0xffffff, 1.35);
-    key.position.set(4, 6, 8);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    key.position.set(5, 7, 9);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x00c2d1, 0.55);
-    rim.position.set(-6, 2, -4);
+    const fill = new THREE.DirectionalLight(0xdbeafe, 1.1);
+    fill.position.set(-4, 2, 6);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 1.8);
+    rim.position.set(-6, 3, -7);
     scene.add(rim);
+    const point = new THREE.PointLight(0x9be7ee, 2.2, 36);
+    point.position.set(0, 3, 8);
+    scene.add(point);
+    const spot = new THREE.SpotLight(0xffffff, 2.6, 48, Math.PI / 5, 0.45);
+    spot.position.set(0, 8, 10);
+    spot.target.position.set(0, 0, 0);
+    scene.add(spot);
+    scene.add(spot.target);
+
+    const backdrop = new THREE.Mesh(
+      new THREE.CircleGeometry(9, 48),
+      new THREE.MeshBasicMaterial({ color: '#1b2758' }),
+    );
+    backdrop.position.z = -6;
+    scene.add(backdrop);
 
     const { group, anchors } = buildGlasses(product, lensTint);
     group.scale.setScalar(0.92);
@@ -144,7 +165,7 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
 
   if (!product) {
     return (
-      <div className="flex h-full min-h-[360px] items-center justify-center bg-obsidian text-white/70">
+      <div className="flex h-full min-h-[280px] items-center justify-center bg-obsidian text-white/70">
         Select a frame to open the 3D studio
       </div>
     );
@@ -152,7 +173,7 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
 
   if (fallback) {
     return (
-      <div className="flex h-full min-h-[360px] flex-col items-center justify-center bg-obsidian p-6 text-white">
+      <div className="flex h-full min-h-[280px] flex-col items-center justify-center bg-obsidian p-6 text-white">
         <img src={product.image_url} alt={product.product_name} className="h-40 object-contain" />
         <p className="mt-3 text-sm text-white/70">WebGL unavailable · showing studio fallback</p>
       </div>
@@ -160,8 +181,8 @@ export default function Frame3DViewer({ product, face, lensTint = 'clear' }) {
   }
 
   return (
-    <div className="relative h-full min-h-[360px] overflow-hidden bg-obsidian">
-      <div ref={mountRef} className="h-full min-h-[360px] w-full cursor-grab active:cursor-grabbing" />
+    <div className="relative h-full min-h-[280px] overflow-hidden bg-obsidian">
+      <div ref={mountRef} className="h-full min-h-[280px] w-full cursor-grab active:cursor-grabbing" />
       {showDims && pins.map((pin) => (
         <div
           key={pin.id}
