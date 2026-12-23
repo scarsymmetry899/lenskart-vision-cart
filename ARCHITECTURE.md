@@ -31,7 +31,7 @@ Each skill is a typed function with its own latency, model tier, and cost. The o
 
 - Recommendation turns run parse → face → retrieve → lens, then optionally home-eye-test.
 - Mutating turns (`add_to_cart`, `book_home_eye_test`, `apply_offer`, `checkout`) always enter `policyGuard` first.
-- Gemini 2.5 Flash, when keyed, may rewrite the spoken reply. It cannot change price, stock, fit, or cart state.
+- Gemini 2.0 Flash, when keyed, may rewrite the spoken reply. It cannot change price, stock, fit, or cart state. If the primary model returns 404, FitCart falls back to `gemini-2.0-flash-lite`.
 
 ## Context graph
 
@@ -70,6 +70,10 @@ Hard constraint: `|frame_width_mm - face_width_mm| ≤ 5`.
 ## Guard reason codes
 
 `FIT_VIOLATION`, `OVER_BUDGET`, `OUT_OF_STOCK`, `LATE_DELIVERY`, `RX_*_BOUNDS`, `HIGH_POWER_RIMLESS`, `SURPRISE_FEE`, `UNAUTHORIZED_DISCOUNT`, `PRICE_TAMPER`, `ADDRESS_HIJACK`, `PROMPT_INJECTION`, `HITL_REQUIRED`, `CART_UNVERIFIED`.
+
+## Real catalog loading
+
+`load-data` accepts Track 2/4 catalog CSVs and real `stores.csv` headers (`store_code,name,city,state,zone,format,status,lat,lon`). If `--stock` is omitted or does not cover the loaded product IDs, availability is derived per city/warehouse with 1–5 day SLAs. Active stores default to Home Eye Test when that column is absent. Style vibes are inferred when the source file leaves them empty.
 
 ## Persistence
 
