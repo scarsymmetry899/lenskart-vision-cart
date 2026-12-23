@@ -4,15 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: '#000042',
-        teal: '#00BAC6',
-        mist: '#F7F9FC',
+        navy: '#070B24',
+        obsidian: '#070B24',
+        teal: '#00C2D1',
+        cyan: '#00C2D1',
+        mist: '#F8FAFC',
+        porcelain: '#F8FAFC',
         verified: '#059669',
-        guard: '#E11D48',
+        guard: '#EF4444',
       },
       fontFamily: {
-        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Fraunces"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },

@@ -1,13 +1,48 @@
 import { useEffect, useRef, useState } from 'react';
-import { drawFallbackFace, getLandmarker, measureFace } from '../lib/faceScan';
+import { analyzeUploadedPhoto, drawFallbackFace, getLandmarker, measureFace } from '../lib/faceScan';
 
 function colorHex(name) {
   const map = {
     Black: '#1a1a1a', Tortoise: '#8a4b2f', Gunmetal: '#4b5563', Gold: '#c6a15b',
-    Navy: '#000042', Crystal: '#93c5fd', 'Rose Gold': '#b76e79', Olive: '#556b2f',
-    Burgundy: '#7f1d1d', Transparent: '#7dd3fc',
+    Navy: '#14213d', Crystal: '#93c5fd', 'Rose Gold': '#b76e79', Olive: '#556b2f',
+    Burgundy: '#7f1d1d', Transparent: '#7dd3fc', 'Jet Black': '#111111',
   };
-  return map[name] || '#000042';
+  return map[name] || '#1a1a1a';
+}
+
+function drawScanRing(ctx, canvas, face, product, t) {
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const radius = 118 + Math.sin(t / 400) * 6;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(0,194,209,0.85)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([6, 8]);
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius + 16, t / 600, t / 600 + Math.PI * 1.4);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  if (face?.face_width_mm) {
+    const left = cx - radius;
+    const right = cx + radius;
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath();
+    ctx.moveTo(left, cy + radius + 18);
+    ctx.lineTo(right, cy + radius + 18);
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = '12px "JetBrains Mono", monospace';
+    ctx.fillText(`${face.face_width_mm} mm face`, cx - 42, cy + radius + 34);
+    if (product?.frame_width_mm) {
+      const delta = product.frame_width_mm - face.face_width_mm;
+      ctx.fillStyle = Math.abs(delta) <= 5 ? '#34d399' : '#f87171';
+      ctx.fillText(`${product.frame_width_mm} mm frame · ${delta > 0 ? '+' : ''}${delta} mm`, cx - 70, cy + radius + 50);
+    }
+  }
+  ctx.restore();
 }
 
 function drawFrames(ctx, product, pose, canvas) {
@@ -24,16 +59,20 @@ function drawFrames(ctx, product, pose, canvas) {
     ? (product.frame_width_mm / pose.face_width_mm) * facePx
     : eyeDist * 2.15;
   const yaw = pose.yaw || 0;
+  const pitch = pose.pitch || 0;
   ctx.save();
-  ctx.translate(midX + yaw * 18, midY);
+  ctx.translate(midX + yaw * 18, midY + pitch * 10);
   ctx.rotate(pose.roll || 0);
-  ctx.scale(1 - Math.abs(yaw) * 0.18, 1);
+  ctx.transform(1 - Math.abs(yaw) * 0.18, pitch * 0.08, yaw * 0.12, 1 - Math.abs(pitch) * 0.08, 0, 0);
   const lensW = scale * 0.38;
   const lensH = product.frame_shape === 'Round' ? lensW : lensW * 0.72;
   const stroke = colorHex(product.frame_color);
+  ctx.shadowColor = 'rgba(7,11,36,0.35)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 6;
   ctx.lineWidth = product.rim_type === 'Rimless' ? 1.6 : 5;
   ctx.strokeStyle = stroke;
-  ctx.fillStyle = 'rgba(0,186,198,0.10)';
+  ctx.fillStyle = 'rgba(0,194,209,0.12)';
   const drawLens = (cx) => {
     ctx.beginPath();
     if (product.frame_shape === 'Round' || product.frame_shape === 'Oval') {
@@ -47,9 +86,19 @@ function drawFrames(ctx, product, pose, canvas) {
     }
     ctx.fill();
     ctx.stroke();
+    ctx.save();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx - lensW * 0.22, -lensH * 0.18);
+    ctx.lineTo(cx - lensW * 0.02, -lensH * 0.28);
+    ctx.stroke();
+    ctx.restore();
   };
   drawLens(-eyeDist / 2);
   drawLens(eyeDist / 2);
+  ctx.shadowColor = 'transparent';
   ctx.beginPath();
   ctx.moveTo(-eyeDist / 2 + lensW / 2, 0);
   ctx.lineTo(eyeDist / 2 - lensW / 2, 0);
@@ -64,6 +113,7 @@ export default function TryOnStage({
   face,
   uploadedImage,
   onMeasured,
+  scanning = false,
 }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -79,8 +129,8 @@ export default function TryOnStage({
     async function start() {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      canvas.width = 640;
-      canvas.height = 480;
+      canvas.width = 720;
+      canvas.height = 540;
       const ctx = canvas.getContext('2d');
 
       if (cameraOn) {
@@ -102,7 +152,7 @@ export default function TryOnStage({
         setStatus((s) => `${s} · FaceLandmarker offline, using canvas fallback`);
       }
 
-      const tick = () => {
+      const tick = (now) => {
         if (cancelled) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let pose = poseRef.current;
@@ -133,10 +183,11 @@ export default function TryOnStage({
           const fallback = drawFallbackFace(canvas, portrait);
           pose = { ...fallback, face_width_mm: face?.face_width_mm };
         }
+        if (scanning || cameraOn) drawScanRing(ctx, canvas, face || pose, product, now || 0);
         drawFrames(ctx, product, pose, canvas);
         raf = requestAnimationFrame(tick);
       };
-      tick();
+      tick(0);
     }
 
     start();
@@ -145,7 +196,7 @@ export default function TryOnStage({
       if (raf) cancelAnimationFrame(raf);
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [cameraOn, portrait, product, uploadedImage, face?.face_width_mm]);
+  }, [cameraOn, portrait, product, uploadedImage, face?.face_width_mm, scanning]);
 
   useEffect(() => {
     if (!uploadedImage) return undefined;
@@ -156,7 +207,6 @@ export default function TryOnStage({
       imgRef.current = img;
       setStatus('Photo uploaded · analysing face');
       try {
-        const { analyzeUploadedPhoto } = await import('../lib/faceScan');
         const measured = await analyzeUploadedPhoto(uploadedImage);
         if (!cancelled && measured) {
           poseRef.current = { ...measured.landmarks, face_width_mm: measured.face_width_mm };
@@ -173,20 +223,13 @@ export default function TryOnStage({
     };
   }, [uploadedImage]);
 
-  const badge = product && face
-    ? `${product.frame_width_mm} mm frame on ${face.face_width_mm} mm face · ${product.frame_width_mm - face.face_width_mm} mm ${Math.abs(product.frame_width_mm - face.face_width_mm) <= 1 ? 'exact fit' : 'in window'}`
-    : 'Scan or pick a preset face to unlock true-size fit';
-
   return (
-    <div className="space-y-2">
-      <div className="relative overflow-hidden rounded-2xl bg-slate-900">
-        <video ref={videoRef} className="hidden" playsInline muted />
-        <canvas ref={canvasRef} className="w-full h-auto block" />
-        <div className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy">
-          {status}
-        </div>
+    <div className="relative h-full min-h-[360px] overflow-hidden bg-obsidian">
+      <video ref={videoRef} className="hidden" playsInline muted />
+      <canvas ref={canvasRef} className="h-full w-full object-cover" />
+      <div className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-obsidian">
+        {status}
       </div>
-      <div className="badge-verified w-full justify-center">{badge}</div>
     </div>
   );
 }

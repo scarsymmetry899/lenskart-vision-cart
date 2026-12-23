@@ -12,9 +12,9 @@ export default function Inspector({
 }) {
   if (!open) return null;
   return (
-    <aside className="fixed inset-y-0 right-0 z-40 w-full max-w-xl overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
+    <aside className="fixed inset-y-0 right-0 z-50 w-full max-w-xl overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-2xl text-navy">AI Engineer Inspector</h2>
+        <h2 className="text-2xl font-semibold text-obsidian">AI Engineer Inspector</h2>
         <button type="button" onClick={onClose} className="rounded-lg border px-3 py-1 text-sm">Close</button>
       </div>
       <p className="mt-1 text-sm text-slate-500">Live context graph, step traces, guard verdicts, unit economics, and the 30-case eval loop.</p>

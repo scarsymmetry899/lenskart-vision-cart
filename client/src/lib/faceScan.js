@@ -72,6 +72,7 @@ export function measureFace(landmarks) {
   const eyeMid = { x: (leftEye.x + rightEye.x) / 2, y: (leftEye.y + rightEye.y) / 2 };
   const roll = Math.atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x);
   const yaw = (nose.x - eyeMid.x) * 2.4;
+  const pitch = (nose.y - eyeMid.y - 0.08) * 2.2;
 
   return {
     face_shape: faceShape,
@@ -88,6 +89,7 @@ export function measureFace(landmarks) {
       eyeMid,
       roll,
       yaw,
+      pitch,
       faceWidthNorm: dist(leftCheek, rightCheek),
     },
     source: 'webcam',
@@ -151,9 +153,10 @@ function fallbackMeasureFromImage(img) {
       rightEye: { x: 0.62, y: 0.42 },
       nose: { x: 0.5, y: 0.52 },
       eyeMid: { x: 0.5, y: 0.42 },
-      roll: 0,
-      yaw: 0,
-      faceWidthNorm: facePx / w,
+    roll: 0,
+    yaw: 0,
+    pitch: 0,
+    faceWidthNorm: facePx / w,
     },
     analyzed_pixels: count,
   };
@@ -211,6 +214,7 @@ export function drawFallbackFace(canvas, portrait = 'medium-oval') {
     eyeMid: { x: 0.5, y: (h / 2 - 10) / h },
     roll: 0,
     yaw: 0,
+    pitch: 0,
     faceWidthNorm: (s.rx * 2) / w,
   };
 }

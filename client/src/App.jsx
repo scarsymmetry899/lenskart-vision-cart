@@ -1,11 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from './lib/api';
+import { analyzeUploadedPhoto } from './lib/faceScan';
+import CartDrawer from './components/CartDrawer';
 import FrameCard from './components/FrameCard';
 import Inspector from './components/Inspector';
 import TryOnStage from './components/TryOnStage';
 
+const Frame3DViewer = lazy(() => import('./components/Frame3DViewer'));
+
 const VIBES = ['Minimalist', 'Executive', 'Bold Statement', 'Retro Classic', 'Sporty Light', 'Pastel Transparent'];
 const CITIES = ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata', 'Ahmedabad'];
+const PROMPTS = [
+  'black rectangle frames under Rs 2,000, blue-cut, Pune by Friday',
+  'retro classic frames for a round face',
+  "I don't know my power",
+];
 
 const emptyRx = {
   od: { sph: '', cyl: '', axis: '' },
@@ -36,20 +45,29 @@ export default function App() {
   const [economics, setEconomics] = useState(null);
   const [guard, setGuard] = useState(null);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const [evalReport, setEvalReport] = useState(null);
   const [rx, setRx] = useState(emptyRx);
   const [muted, setMuted] = useState(false);
   const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
   const [health, setHealth] = useState(null);
+  const [stageMode, setStageMode] = useState('3d');
+  const [lensTint, setLensTint] = useState('clear');
   const chatListRef = useRef(null);
   const recogRef = useRef(null);
-  const [cities, setCities] = useState(CITIES.map((city) => ({ city, store_count: 1, home_eye_test: true })));
+  const [cities, setCities] = useState(CITIES.map((c) => ({ city: c, store_count: 1, home_eye_test: true })));
 
   const portrait = useMemo(
     () => profiles.find((p) => p.id === presetId)?.portrait || 'medium-oval',
     [profiles, presetId],
   );
+
+  const lensPrice = useMemo(() => {
+    if (lensTint === 'blue-cut') return 600;
+    if (rx.od.sph !== '' || rx.os.sph !== '') return 800;
+    return 0;
+  }, [lensTint, rx]);
 
   useEffect(() => {
     (async () => {
@@ -83,7 +101,10 @@ export default function App() {
     }
     if (data.frames) setFrames(data.frames);
     if (data.frames?.[0] && !selected) setSelected(data.frames[0]);
-    if (data.cart) setCart(data.cart);
+    if (data.cart) {
+      setCart(data.cart);
+      if (data.cart.items?.length) setCartOpen(true);
+    }
     if (data.pendingHitl !== undefined) setPendingHitl(data.pendingHitl);
     if (data.graph) setGraph(data.graph);
     if (data.traces) setTraces(data.traces);
@@ -91,9 +112,6 @@ export default function App() {
     if (data.guard) setGuard(data.guard);
     if (data.order) setOrder(data.order);
     if (data.checkout) setCheckout(data.checkout);
-    if (data.lens?.output?.lens || data.lens?.lens) {
-      /* keep */
-    }
   }
 
   async function refreshInspector() {
@@ -142,6 +160,8 @@ export default function App() {
     setMessages((m) => [...m, { role: 'user', text }]);
     setInput('');
     setBusy(true);
+    if (/blue[-\s]?cut/i.test(text)) setLensTint('blue-cut');
+    if (/polar/i.test(text)) setLensTint('polarised');
     try {
       const data = await api.chat({
         sessionId,
@@ -165,10 +185,7 @@ export default function App() {
     }
     const recog = new SR();
     recog.lang = 'en-IN';
-    recog.onresult = (e) => {
-      const said = e.results[0][0].transcript;
-      sendChat(said);
-    };
+    recog.onresult = (e) => sendChat(e.results[0][0].transcript);
     recog.onend = () => setListening(false);
     recogRef.current = recog;
     setListening(true);
@@ -184,6 +201,7 @@ export default function App() {
         prescription: parsedRx(),
       });
       applyTurn({ ...data, reply: data.reply });
+      setCartOpen(true);
       if (!data.ok && data.pendingHitl) setPendingHitl(data.pendingHitl);
     } finally {
       setBusy(false);
@@ -199,6 +217,7 @@ export default function App() {
   async function startCheckout() {
     const data = await api.checkout({ sessionId, hitl_confirmed: false });
     setPendingHitl(data.pendingHitl);
+    setCartOpen(true);
     if (data.reply) setMessages((m) => [...m, { role: 'assistant', text: data.reply }]);
   }
 
@@ -208,8 +227,8 @@ export default function App() {
     const url = URL.createObjectURL(file);
     setUploadedImage(url);
     setCameraOn(false);
+    setStageMode('scan');
     try {
-      const { analyzeUploadedPhoto } = await import('./lib/faceScan');
       const measured = await analyzeUploadedPhoto(url);
       if (measured) {
         setFace(measured);
@@ -220,217 +239,237 @@ export default function App() {
     }
   }
 
+  const fitBadge = selected && face
+    ? `${selected.frame_width_mm}mm frame · ${selected.frame_width_mm - face.face_width_mm}mm ${Math.abs(selected.frame_width_mm - face.face_width_mm) <= 1 ? 'Exact Fit' : 'in window'}`
+    : 'Scan or pick a preset to unlock true-size fit';
+
   return (
-    <div className="min-h-screen bg-mist text-navy">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1500px] items-center justify-between px-4 py-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Lenskart × GrowthX · Track 04</p>
-            <h1 className="font-display text-3xl">FitCart AI</h1>
+    <div className="min-h-screen bg-porcelain text-obsidian">
+      <header className="sticky top-0 z-30 border-b border-white/40 bg-white/75 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-obsidian text-sm font-semibold text-white">FC</div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan">Optical Studio</p>
+              <h1 className="text-xl font-semibold">FitCart AI</h1>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="badge-verified">{health?.catalog_source === 'local' ? 'Local dataset' : 'Synthetic demo catalog'}</span>
-            <button type="button" onClick={() => { setInspectorOpen(true); refreshInspector(); }} className="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <label className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm md:flex">
+              <span className="text-slate-500">Deliver to</span>
+              <select value={city} onChange={(e) => setCity(e.target.value)} className="bg-transparent font-semibold outline-none">
+                {cities.map((c) => <option key={c.city} value={c.city}>{c.city}</option>)}
+              </select>
+            </label>
+            <span className={`rounded-full px-3 py-2 text-xs font-semibold ${listening ? 'bg-cyan text-obsidian' : 'bg-slate-100 text-slate-600'}`}>
+              {listening ? 'Voice live' : 'Voice ready'}
+            </span>
+            <button type="button" onClick={() => setCartOpen(true)} className="min-h-11 rounded-full bg-obsidian px-4 text-sm font-semibold text-white">
+              Cart {cart.items?.length || 0} · ₹{cart.total || 0}
+            </button>
+            <button type="button" onClick={() => { setInspectorOpen(true); refreshInspector(); }} className="min-h-11 rounded-full border border-obsidian/15 px-4 text-sm font-semibold">
               AI Engineer Inspector
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[1500px] gap-4 px-4 py-4 lg:grid-cols-[320px_minmax(0,1fr)_340px]">
-        <section className="panel p-4 space-y-4">
-          <h2 className="font-display text-xl">Face scan + style</h2>
-          <TryOnStage
-            cameraOn={cameraOn}
-            portrait={portrait}
-            product={selected}
-            face={face}
-            uploadedImage={uploadedImage}
-            onMeasured={(measured) => {
-              setFace((prev) => {
-                if (prev && Math.abs(prev.face_width_mm - measured.face_width_mm) < 2 && prev.source === 'webcam') return prev;
-                return measured;
-              });
-            }}
-          />
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setCameraOn((v) => !v)} className="rounded-xl bg-navy px-3 py-2 text-sm font-semibold text-white">
-              {cameraOn ? 'Stop camera' : 'Live webcam scan'}
-            </button>
-            <label className="rounded-xl border border-navy px-3 py-2 text-sm font-semibold cursor-pointer">
-              Upload photo
-              <input type="file" accept="image/*" className="hidden" onChange={onUpload} />
-            </label>
-            {cameraOn && face?.source === 'webcam' && (
-              <button type="button" onClick={() => applyFace(face)} className="rounded-xl bg-teal px-3 py-2 text-sm font-semibold text-white">
-                Use live measurements
-              </button>
-            )}
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            {profiles.map((p) => (
+      <main className="mx-auto grid max-w-[1440px] gap-5 px-4 py-5 lg:grid-cols-[0.45fr_0.55fr]">
+        <section className="space-y-4">
+          <div className="flex rounded-full bg-white p-1 shadow-sm">
+            {[
+              ['3d', '3D Studio'],
+              ['ar', 'AR Try-On'],
+              ['scan', 'Face Scan'],
+            ].map(([id, label]) => (
               <button
-                key={p.id}
+                key={id}
                 type="button"
                 onClick={() => {
-                  setPresetId(p.id);
-                  setFace({ ...p, source: 'preset' });
-                  setCameraOn(false);
-                  setUploadedImage(null);
-                  applyFace(null, p.id);
+                  setStageMode(id);
+                  if (id !== 'scan') setCameraOn(false);
                 }}
-                className={`rounded-xl border px-2 py-2 text-left text-xs ${presetId === p.id ? 'border-teal bg-teal/10' : 'border-slate-200'}`}
+                className={`min-h-11 flex-1 rounded-full text-sm font-semibold ${stageMode === id ? 'bg-obsidian text-white' : 'text-slate-600'}`}
               >
-                <span className="block font-semibold">{p.label}</span>
-                {p.face_shape} · PD {p.pd_mm}
+                {label}
               </button>
             ))}
           </div>
-          {face && (
-            <div className="rounded-xl bg-mist p-3 text-sm">
-              <p><strong>{face.face_shape}</strong> · {face.face_width_mm} mm · PD {face.pd_mm}</p>
-              <p className="text-slate-500">Size band {face.recommended_size_band || 'auto'} · fit window ±5 mm</p>
+
+          <div className="relative overflow-hidden rounded-[28px] bg-obsidian shadow-xl">
+            <div className="h-[420px]">
+              {stageMode === '3d' ? (
+                <Suspense fallback={<div className="flex h-full items-center justify-center text-white/70">Loading 3D studio…</div>}>
+                  <Frame3DViewer product={selected} face={face} lensTint={lensTint} />
+                </Suspense>
+              ) : (
+                <TryOnStage
+                  cameraOn={cameraOn || stageMode === 'scan'}
+                  portrait={portrait}
+                  product={selected}
+                  face={face}
+                  uploadedImage={uploadedImage}
+                  scanning={stageMode === 'scan' || cameraOn}
+                  onMeasured={(measured) => {
+                    setFace((prev) => {
+                      if (prev && Math.abs(prev.face_width_mm - measured.face_width_mm) < 2 && prev.source === 'webcam') return prev;
+                      return measured;
+                    });
+                  }}
+                />
+              )}
             </div>
-          )}
-          <div>
-            <p className="text-sm font-semibold mb-2">Style vibe</p>
+            <div className="absolute bottom-3 left-3 right-3 flex flex-col gap-2">
+              <span className="w-fit rounded-full bg-white/90 px-3 py-2 text-xs font-semibold text-obsidian backdrop-blur">{fitBadge}</span>
+              <div className="flex flex-wrap gap-2">
+                {['clear', 'blue-cut', 'polarised'].map((tint) => (
+                  <button key={tint} type="button" onClick={() => setLensTint(tint)} className={`rounded-full px-3 py-2 text-xs font-semibold ${lensTint === tint ? 'bg-cyan text-obsidian' : 'bg-white/15 text-white'}`}>
+                    {tint}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-[24px] bg-white p-4 shadow-sm">
             <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => { setStageMode('scan'); setCameraOn(true); }} className="min-h-11 rounded-xl bg-obsidian px-4 text-sm font-semibold text-white">
+                {cameraOn ? 'Scanning…' : 'Webcam scan'}
+              </button>
+              <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border px-4 text-sm font-semibold">
+                Upload photo
+                <input type="file" accept="image/*" className="hidden" onChange={onUpload} />
+              </label>
+              {cameraOn && face?.source === 'webcam' && (
+                <button type="button" onClick={() => applyFace(face)} className="min-h-11 rounded-xl bg-cyan px-4 text-sm font-semibold text-obsidian">
+                  Use live measurements
+                </button>
+              )}
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {profiles.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setPresetId(p.id);
+                    setFace({ ...p, source: 'preset' });
+                    setCameraOn(false);
+                    setUploadedImage(null);
+                    applyFace(null, p.id);
+                  }}
+                  className={`min-h-11 rounded-2xl border px-3 py-2 text-left text-xs ${presetId === p.id ? 'border-cyan bg-cyan/10' : 'border-slate-200'}`}
+                >
+                  <span className="block font-semibold">{p.label}</span>
+                  {p.face_shape} · PD {p.pd_mm}
+                </button>
+              ))}
+            </div>
+            {face && (
+              <p className="mt-3 text-sm text-slate-600">
+                <strong>{face.face_shape}</strong> · {face.face_width_mm} mm · PD {face.pd_mm} · ±5 mm fit zone
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
               {VIBES.map((v) => (
-                <button key={v} type="button" onClick={() => setVibe(v)} className={`rounded-full px-3 py-1 text-xs font-semibold ${vibe === v ? 'bg-navy text-white' : 'bg-slate-100'}`}>
+                <button key={v} type="button" onClick={() => setVibe(v)} className={`min-h-11 rounded-full px-3 text-xs font-semibold ${vibe === v ? 'bg-obsidian text-white' : 'bg-slate-100'}`}>
                   {v}
                 </button>
               ))}
             </div>
-          </div>
-          <label className="block text-sm font-semibold">
-            Delivery city
-            <select value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2">
-              {cities.map((c) => <option key={c.city} value={c.city}>{c.city}{c.store_count ? ` · ${c.store_count} stores` : ''}</option>)}
-            </select>
-          </label>
-          <div className="space-y-2">
-            <p className="text-sm font-semibold">Prescription</p>
-            {['od', 'os'].map((eye) => (
-              <div key={eye} className="grid grid-cols-3 gap-2">
-                {['sph', 'cyl', 'axis'].map((k) => (
-                  <input
-                    key={k}
-                    placeholder={`${eye.toUpperCase()} ${k.toUpperCase()}`}
-                    value={rx[eye][k]}
-                    onChange={(e) => setRx({ ...rx, [eye]: { ...rx[eye], [k]: e.target.value } })}
-                    className="rounded-lg border px-2 py-1 text-sm"
-                  />
-                ))}
-              </div>
-            ))}
-            <input placeholder="PD mm" value={rx.pd} onChange={(e) => setRx({ ...rx, pd: e.target.value })} className="w-full rounded-lg border px-2 py-1 text-sm" />
-            <button type="button" onClick={() => sendChat("I don't know my power")} className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-              I don't know my power
-            </button>
+            <label className="mt-4 block text-sm font-semibold md:hidden">
+              Delivery city
+              <select value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border px-3">
+                {cities.map((c) => <option key={c.city} value={c.city}>{c.city}</option>)}
+              </select>
+            </label>
           </div>
         </section>
 
-        <section className="panel p-4 flex flex-col min-h-[80vh]">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl">Voice + chat shopper</h2>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => setMuted((m) => !m)} className="rounded-lg border px-3 py-1 text-xs">{muted ? 'Unmute TTS' : 'Mute TTS'}</button>
-              <button type="button" onClick={startVoice} className={`rounded-lg px-3 py-1 text-xs font-semibold text-white ${listening ? 'bg-guard' : 'bg-teal'}`}>
-                {listening ? 'Listening…' : 'Mic'}
-              </button>
-            </div>
-          </div>
-          <div ref={chatListRef} className="mt-3 flex-1 space-y-3 overflow-y-auto rounded-2xl bg-mist p-3 max-h-[420px]">
-            {messages.length === 0 && (
-              <p className="text-sm text-slate-500">Ask in English or Hinglish: “rectangle frames under ₹2000 delivered to Pune by Friday with blue-cut”.</p>
-            )}
-            {messages.map((m, i) => (
-              <div key={i} className={`max-w-[90%] rounded-2xl px-3 py-2 text-sm ${m.role === 'user' ? 'ml-auto bg-navy text-white' : 'bg-white border'}`}>
-                {m.text}
+        <section className="space-y-4">
+          <div className="rounded-[28px] bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xl font-semibold">Voice + chat shopper</h2>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setMuted((m) => !m)} className="min-h-11 rounded-full border px-3 text-xs">{muted ? 'Unmute' : 'Mute TTS'}</button>
+                <button type="button" onClick={startVoice} className={`voice-btn min-h-11 min-w-11 rounded-full px-4 text-xs font-semibold text-white ${listening ? 'bg-guard' : 'bg-cyan text-obsidian'}`}>
+                  {listening ? <span className="wave" /> : 'Mic'}
+                </button>
               </div>
-            ))}
-          </div>
-          <form
-            className="mt-3 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendChat();
-            }}
-          >
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type or speak your fit, budget, city, power…" className="flex-1 rounded-xl border px-3 py-2" />
-            <button type="submit" disabled={busy} className="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white">Send</button>
-          </form>
-          {pendingHitl && (
-            <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3">
-              <p className="text-sm font-semibold">Human-in-the-loop confirmation</p>
-              <p className="text-sm mt-1">{pendingHitl.label || (pendingHitl.type === 'collect_prescription' ? 'Add your prescription details to continue.' : pendingHitl.type === 'checkout' ? 'Confirm sandbox checkout and Lenskart account handoff' : pendingHitl.type)}</p>
-              <button type="button" onClick={confirmHitl} className="mt-2 rounded-xl bg-navy px-3 py-2 text-sm font-semibold text-white">
-                Confirm
-              </button>
             </div>
-          )}
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div ref={chatListRef} className="mt-3 max-h-[280px] space-y-3 overflow-y-auto rounded-2xl bg-porcelain p-3">
+              {messages.length === 0 && (
+                <p className="text-sm text-slate-500">Ask in English or Hinglish. Try a prompt chip below.</p>
+              )}
+              {messages.map((m, i) => (
+                <div key={i} className={`max-w-[90%] rounded-2xl px-3 py-2 text-sm ${m.role === 'user' ? 'ml-auto bg-obsidian text-white' : 'bg-white border'}`}>
+                  {m.text}
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {PROMPTS.map((p) => (
+                <button key={p} type="button" onClick={() => sendChat(p)} className="rounded-full bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600">
+                  {p}
+                </button>
+              ))}
+            </div>
+            {pendingHitl && (
+              <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3">
+                <p className="text-sm font-semibold">Human-in-the-loop confirmation</p>
+                <p className="mt-1 text-sm">{pendingHitl.label || pendingHitl.type}</p>
+                <button type="button" onClick={confirmHitl} className="mt-2 min-h-11 rounded-xl bg-obsidian px-3 text-sm font-semibold text-white">
+                  Confirm
+                </button>
+              </div>
+            )}
+            <form
+              className="mt-3 flex gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendChat();
+              }}
+            >
+              <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type or speak your fit, budget, city, power…" className="min-h-11 flex-1 rounded-xl border px-3" />
+              <button type="submit" disabled={busy} className="min-h-11 rounded-xl bg-obsidian px-4 text-sm font-semibold text-white">Send</button>
+            </form>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
             {frames.map((frame) => (
               <FrameCard
                 key={frame.product_id}
                 frame={frame}
-                onTryOn={setSelected}
+                lensPrice={lensPrice}
+                onView3D={(f) => { setSelected(f); setStageMode('3d'); }}
+                onTryOn={(f) => { setSelected(f); setStageMode('ar'); }}
                 onAdd={addFrame}
               />
             ))}
           </div>
         </section>
-
-        <section className="panel p-4 space-y-4">
-          <h2 className="font-display text-xl">Verified cart</h2>
-          {cart.items?.length ? (
-            <div className="space-y-2">
-              {cart.items.map((item) => (
-                <div key={item.product_id} className="rounded-xl bg-mist p-3 text-sm">
-                  <p className="font-semibold">{item.product_name}</p>
-                  <p>{item.lens?.name} · ETA {item.delivery_sla_days}d · {item.city}</p>
-                  <p>Frame ₹{item.frame_price} + Lens ₹{item.lens_price} = ₹{item.line_total}</p>
-                </div>
-              ))}
-              <p className="font-semibold">Total ₹{cart.total}</p>
-              <span className="badge-verified">Zero Surprise Fees Verified · no Gold · no ₹199 fitting fee</span>
-            </div>
-          ) : (
-            <p className="text-sm text-slate-500">Cart is empty. Add a verified frame after power is known.</p>
-          )}
-          <button type="button" disabled={!cart.items?.length} onClick={startCheckout} className="w-full rounded-xl bg-teal px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">
-            Checkout handoff
-          </button>
-          {checkout && (
-            <div className="space-y-2 rounded-2xl border p-3">
-              <p className="text-xs font-semibold text-guard">{checkout.sandbox_label}</p>
-              <a className="block text-sm text-teal underline" href={checkout.lenskart_handoff_url} target="_blank" rel="noreferrer">
-                Open Lenskart login / product search
-              </a>
-              <div className="rounded-xl bg-white p-2" dangerouslySetInnerHTML={{ __html: checkout.qr_svg }} />
-              <a className="block break-all text-xs" href={checkout.upi_deep_link}>{checkout.upi_deep_link}</a>
-              <p className="text-xs">Shareable payment link: {checkout.payment_link}</p>
-            </div>
-          )}
-          <div>
-            <h3 className="font-semibold">Shipping coordinator</h3>
-            {order ? (
-              <ol className="mt-2 space-y-1 text-sm">
-                {order.timeline.map((step) => (
-                  <li key={step.name} className={step.done ? 'text-verified font-semibold' : 'text-slate-400'}>
-                    {step.done ? '●' : '○'} {step.name}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="text-sm text-slate-500 mt-1">Place a sandbox order to track Lens Lab → QC → Dispatch.</p>
-            )}
-            <button type="button" disabled={!order} onClick={async () => applyTurn(await api.advanceShipping({ sessionId }))} className="mt-2 w-full rounded-xl border px-3 py-2 text-sm disabled:opacity-40">
-              Simulate shipping update
-            </button>
-          </div>
-        </section>
       </main>
+
+      {cart.items?.length > 0 && !cartOpen && (
+        <button type="button" onClick={() => setCartOpen(true)} className="fixed bottom-4 left-1/2 z-20 min-h-11 -translate-x-1/2 rounded-full bg-obsidian px-5 text-sm font-semibold text-white shadow-xl">
+          Verified cart · {cart.items.length} · ₹{cart.total}
+        </button>
+      )}
+
+      <CartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        cart={cart}
+        pendingHitl={pendingHitl}
+        checkout={checkout}
+        order={order}
+        rx={rx}
+        setRx={setRx}
+        onUnknownPower={() => sendChat("I don't know my power")}
+        onConfirmHitl={confirmHitl}
+        onCheckout={startCheckout}
+        onAdvance={async () => applyTurn(await api.advanceShipping({ sessionId }))}
+      />
 
       <Inspector
         open={inspectorOpen}

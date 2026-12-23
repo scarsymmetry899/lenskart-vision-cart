@@ -3,18 +3,15 @@
 @tailwind utilities;
 
 :root {
-  color: #000042;
-  background: #f7f9fc;
+  color: #070B24;
+  background: #F8FAFC;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-.panel {
-  @apply bg-white border border-slate-200/80 rounded-2xl shadow-sm;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .badge-verified {
@@ -23,4 +20,21 @@ body {
 
 .badge-guard {
   @apply inline-flex items-center gap-1 rounded-full bg-rose-50 text-rose-700 px-2.5 py-1 text-xs font-semibold;
+}
+
+.frame-card {
+  transform-style: preserve-3d;
+}
+
+.voice-btn .wave {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  background: linear-gradient(90deg, #070B24 20%, transparent 20% 40%, #070B24 40% 60%, transparent 60% 80%, #070B24 80%);
+  animation: pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scaleY(0.6); }
+  50% { transform: scaleY(1); }
 }
