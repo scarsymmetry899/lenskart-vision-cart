@@ -1,0 +1,24 @@
+{
+  "name": "fitcart-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FitCart AI — Agentic eyewear shopping for Lenskart × GrowthX Vision Hack Track 04",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "npm --prefix client install",
+    "build": "npm run build:client",
+    "build:client": "npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "dev": "node server/src/index.js",
+    "test": "node --require ./server/tests/isolate.js --test server/tests/fitcart.test.js",
+    "eval": "node server/src/eval/runEval.js",
+    "load-data": "node server/src/loadData.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  }
+}

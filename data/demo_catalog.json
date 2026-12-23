@@ -1,0 +1,3278 @@
+{
+  "generated_at": "2026-12-23T00:00:00.000Z",
+  "currency": "INR",
+  "products": [
+    {
+      "product_id": "LK001",
+      "product_name": "Vincent Chase Rectangle Black LK001",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Rectangle",
+      "rim_type": "Rimless",
+      "frame_material": "Acetate",
+      "frame_color": "Black",
+      "frame_size": "Narrow",
+      "lens_width_mm": 52,
+      "bridge_mm": 18,
+      "temple_length_mm": 135,
+      "frame_width_mm": 122,
+      "price": 1299,
+      "image_url": "/api/frames/LK001.svg",
+      "side_image_url": "/api/frames/LK001-side.svg",
+      "style_vibes": [
+        "Executive",
+        "Minimalist"
+      ],
+      "weight_g": 14
+    },
+    {
+      "product_id": "LK002",
+      "product_name": "John Jacobs Square Tortoise LK002",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Square",
+      "rim_type": "Half Rim",
+      "frame_material": "Metal",
+      "frame_color": "Tortoise",
+      "frame_size": "Narrow",
+      "lens_width_mm": 53,
+      "bridge_mm": 18,
+      "temple_length_mm": 136,
+      "frame_width_mm": 124,
+      "price": 1499,
+      "image_url": "/api/frames/LK002.svg",
+      "side_image_url": "/api/frames/LK002-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Executive"
+      ],
+      "weight_g": 15
+    },
+    {
+      "product_id": "LK003",
+      "product_name": "Lenskart Air Round Gunmetal LK003",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Round",
+      "rim_type": "Rimless",
+      "frame_material": "TR90",
+      "frame_color": "Gunmetal",
+      "frame_size": "Narrow",
+      "lens_width_mm": 54,
+      "bridge_mm": 18,
+      "temple_length_mm": 137,
+      "frame_width_mm": 126,
+      "price": 1799,
+      "image_url": "/api/frames/LK003.svg",
+      "side_image_url": "/api/frames/LK003-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Pastel Transparent"
+      ],
+      "weight_g": 16
+    },
+    {
+      "product_id": "LK004",
+      "product_name": "Hooper Oval Gold LK004",
+      "brand_name": "Hooper",
+      "frame_shape": "Oval",
+      "rim_type": "Full Rim",
+      "frame_material": "Titanium",
+      "frame_color": "Gold",
+      "frame_size": "Narrow",
+      "lens_width_mm": 55,
+      "bridge_mm": 18,
+      "temple_length_mm": 138,
+      "frame_width_mm": 128,
+      "price": 1999,
+      "image_url": "/api/frames/LK004.svg",
+      "side_image_url": "/api/frames/LK004-side.svg",
+      "style_vibes": [
+        "Minimalist",
+        "Retro Classic"
+      ],
+      "weight_g": 17
+    },
+    {
+      "product_id": "LK005",
+      "product_name": "OJOS Aviator Navy LK005",
+      "brand_name": "OJOS",
+      "frame_shape": "Aviator",
+      "rim_type": "Half Rim",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Navy",
+      "frame_size": "Narrow",
+      "lens_width_mm": 56,
+      "bridge_mm": 17,
+      "temple_length_mm": 139,
+      "frame_width_mm": 129,
+      "price": 2499,
+      "image_url": "/api/frames/LK005.svg",
+      "side_image_url": "/api/frames/LK005-side.svg",
+      "style_vibes": [
+        "Sporty Light",
+        "Retro Classic"
+      ],
+      "weight_g": 18
+    },
+    {
+      "product_id": "LK006",
+      "product_name": "Lenskart STUDIO Cat Eye Crystal LK006",
+      "brand_name": "Lenskart STUDIO",
+      "frame_shape": "Cat Eye",
+      "rim_type": "Rimless",
+      "frame_material": "Acetate",
+      "frame_color": "Crystal",
+      "frame_size": "Medium",
+      "lens_width_mm": 56,
+      "bridge_mm": 18,
+      "temple_length_mm": 140,
+      "frame_width_mm": 130,
+      "price": 2999,
+      "image_url": "/api/frames/LK006.svg",
+      "side_image_url": "/api/frames/LK006-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Retro Classic"
+      ],
+      "weight_g": 19
+    },
+    {
+      "product_id": "LK007",
+      "product_name": "Vincent Chase Clubmaster Rose Gold LK007",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Clubmaster",
+      "rim_type": "Full Rim",
+      "frame_material": "Metal",
+      "frame_color": "Rose Gold",
+      "frame_size": "Medium",
+      "lens_width_mm": 57,
+      "bridge_mm": 17,
+      "temple_length_mm": 141,
+      "frame_width_mm": 131,
+      "price": 3499,
+      "image_url": "/api/frames/LK007.svg",
+      "side_image_url": "/api/frames/LK007-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Executive"
+      ],
+      "weight_g": 20
+    },
+    {
+      "product_id": "LK008",
+      "product_name": "John Jacobs Geometric Olive LK008",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Geometric",
+      "rim_type": "Half Rim",
+      "frame_material": "TR90",
+      "frame_color": "Olive",
+      "frame_size": "Medium",
+      "lens_width_mm": 57,
+      "bridge_mm": 18,
+      "temple_length_mm": 142,
+      "frame_width_mm": 132,
+      "price": 3999,
+      "image_url": "/api/frames/LK008.svg",
+      "side_image_url": "/api/frames/LK008-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Minimalist"
+      ],
+      "weight_g": 21
+    },
+    {
+      "product_id": "LK009",
+      "product_name": "Lenskart Air Rectangle Burgundy LK009",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Rectangle",
+      "rim_type": "Rimless",
+      "frame_material": "Titanium",
+      "frame_color": "Burgundy",
+      "frame_size": "Medium",
+      "lens_width_mm": 58,
+      "bridge_mm": 17,
+      "temple_length_mm": 135,
+      "frame_width_mm": 133,
+      "price": 4499,
+      "image_url": "/api/frames/LK009.svg",
+      "side_image_url": "/api/frames/LK009-side.svg",
+      "style_vibes": [
+        "Executive",
+        "Minimalist"
+      ],
+      "weight_g": 22
+    },
+    {
+      "product_id": "LK010",
+      "product_name": "Hooper Square Transparent LK010",
+      "brand_name": "Hooper",
+      "frame_shape": "Square",
+      "rim_type": "Full Rim",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Transparent",
+      "frame_size": "Medium",
+      "lens_width_mm": 58,
+      "bridge_mm": 18,
+      "temple_length_mm": 136,
+      "frame_width_mm": 134,
+      "price": 4999,
+      "image_url": "/api/frames/LK010.svg",
+      "side_image_url": "/api/frames/LK010-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Executive"
+      ],
+      "weight_g": 23
+    },
+    {
+      "product_id": "LK011",
+      "product_name": "OJOS Round Black LK011",
+      "brand_name": "OJOS",
+      "frame_shape": "Round",
+      "rim_type": "Half Rim",
+      "frame_material": "Acetate",
+      "frame_color": "Black",
+      "frame_size": "Medium",
+      "lens_width_mm": 59,
+      "bridge_mm": 17,
+      "temple_length_mm": 137,
+      "frame_width_mm": 135,
+      "price": 1299,
+      "image_url": "/api/frames/LK011.svg",
+      "side_image_url": "/api/frames/LK011-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Pastel Transparent"
+      ],
+      "weight_g": 24
+    },
+    {
+      "product_id": "LK012",
+      "product_name": "Lenskart STUDIO Oval Tortoise LK012",
+      "brand_name": "Lenskart STUDIO",
+      "frame_shape": "Oval",
+      "rim_type": "Rimless",
+      "frame_material": "Metal",
+      "frame_color": "Tortoise",
+      "frame_size": "Medium",
+      "lens_width_mm": 59,
+      "bridge_mm": 17,
+      "temple_length_mm": 138,
+      "frame_width_mm": 135,
+      "price": 1499,
+      "image_url": "/api/frames/LK012.svg",
+      "side_image_url": "/api/frames/LK012-side.svg",
+      "style_vibes": [
+        "Minimalist",
+        "Retro Classic"
+      ],
+      "weight_g": 25
+    },
+    {
+      "product_id": "LK013",
+      "product_name": "Vincent Chase Aviator Gunmetal LK013",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Aviator",
+      "rim_type": "Full Rim",
+      "frame_material": "TR90",
+      "frame_color": "Gunmetal",
+      "frame_size": "Medium",
+      "lens_width_mm": 59,
+      "bridge_mm": 18,
+      "temple_length_mm": 139,
+      "frame_width_mm": 136,
+      "price": 1799,
+      "image_url": "/api/frames/LK013.svg",
+      "side_image_url": "/api/frames/LK013-side.svg",
+      "style_vibes": [
+        "Sporty Light",
+        "Retro Classic"
+      ],
+      "weight_g": 14
+    },
+    {
+      "product_id": "LK014",
+      "product_name": "John Jacobs Cat Eye Gold LK014",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Cat Eye",
+      "rim_type": "Half Rim",
+      "frame_material": "Titanium",
+      "frame_color": "Gold",
+      "frame_size": "Medium",
+      "lens_width_mm": 59,
+      "bridge_mm": 18,
+      "temple_length_mm": 140,
+      "frame_width_mm": 136,
+      "price": 1999,
+      "image_url": "/api/frames/LK014.svg",
+      "side_image_url": "/api/frames/LK014-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Retro Classic"
+      ],
+      "weight_g": 15
+    },
+    {
+      "product_id": "LK015",
+      "product_name": "Lenskart Air Clubmaster Navy LK015",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Clubmaster",
+      "rim_type": "Rimless",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Navy",
+      "frame_size": "Medium",
+      "lens_width_mm": 60,
+      "bridge_mm": 17,
+      "temple_length_mm": 141,
+      "frame_width_mm": 137,
+      "price": 2499,
+      "image_url": "/api/frames/LK015.svg",
+      "side_image_url": "/api/frames/LK015-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Executive"
+      ],
+      "weight_g": 16
+    },
+    {
+      "product_id": "LK016",
+      "product_name": "Hooper Geometric Crystal LK016",
+      "brand_name": "Hooper",
+      "frame_shape": "Geometric",
+      "rim_type": "Full Rim",
+      "frame_material": "Acetate",
+      "frame_color": "Crystal",
+      "frame_size": "Medium",
+      "lens_width_mm": 60,
+      "bridge_mm": 18,
+      "temple_length_mm": 142,
+      "frame_width_mm": 138,
+      "price": 2999,
+      "image_url": "/api/frames/LK016.svg",
+      "side_image_url": "/api/frames/LK016-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Minimalist"
+      ],
+      "weight_g": 17
+    },
+    {
+      "product_id": "LK017",
+      "product_name": "OJOS Rectangle Rose Gold LK017",
+      "brand_name": "OJOS",
+      "frame_shape": "Rectangle",
+      "rim_type": "Half Rim",
+      "frame_material": "Metal",
+      "frame_color": "Rose Gold",
+      "frame_size": "Medium",
+      "lens_width_mm": 60,
+      "bridge_mm": 18,
+      "temple_length_mm": 135,
+      "frame_width_mm": 138,
+      "price": 1899,
+      "image_url": "/api/frames/LK017.svg",
+      "side_image_url": "/api/frames/LK017-side.svg",
+      "style_vibes": [
+        "Executive",
+        "Minimalist"
+      ],
+      "weight_g": 18
+    },
+    {
+      "product_id": "LK018",
+      "product_name": "Lenskart STUDIO Square Olive LK018",
+      "brand_name": "Lenskart STUDIO",
+      "frame_shape": "Square",
+      "rim_type": "Rimless",
+      "frame_material": "TR90",
+      "frame_color": "Olive",
+      "frame_size": "Medium",
+      "lens_width_mm": 61,
+      "bridge_mm": 17,
+      "temple_length_mm": 136,
+      "frame_width_mm": 139,
+      "price": 3999,
+      "image_url": "/api/frames/LK018.svg",
+      "side_image_url": "/api/frames/LK018-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Executive"
+      ],
+      "weight_g": 19
+    },
+    {
+      "product_id": "LK019",
+      "product_name": "Vincent Chase Round Burgundy LK019",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Round",
+      "rim_type": "Full Rim",
+      "frame_material": "Titanium",
+      "frame_color": "Burgundy",
+      "frame_size": "Medium",
+      "lens_width_mm": 61,
+      "bridge_mm": 17,
+      "temple_length_mm": 137,
+      "frame_width_mm": 139,
+      "price": 4499,
+      "image_url": "/api/frames/LK019.svg",
+      "side_image_url": "/api/frames/LK019-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Pastel Transparent"
+      ],
+      "weight_g": 20
+    },
+    {
+      "product_id": "LK020",
+      "product_name": "John Jacobs Oval Transparent LK020",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Oval",
+      "rim_type": "Half Rim",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Transparent",
+      "frame_size": "Medium",
+      "lens_width_mm": 61,
+      "bridge_mm": 18,
+      "temple_length_mm": 138,
+      "frame_width_mm": 140,
+      "price": 4999,
+      "image_url": "/api/frames/LK020.svg",
+      "side_image_url": "/api/frames/LK020-side.svg",
+      "style_vibes": [
+        "Minimalist",
+        "Retro Classic"
+      ],
+      "weight_g": 21
+    },
+    {
+      "product_id": "LK021",
+      "product_name": "Lenskart Air Aviator Black LK021",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Aviator",
+      "rim_type": "Rimless",
+      "frame_material": "Acetate",
+      "frame_color": "Black",
+      "frame_size": "Medium",
+      "lens_width_mm": 61,
+      "bridge_mm": 18,
+      "temple_length_mm": 139,
+      "frame_width_mm": 140,
+      "price": 1299,
+      "image_url": "/api/frames/LK021.svg",
+      "side_image_url": "/api/frames/LK021-side.svg",
+      "style_vibes": [
+        "Sporty Light",
+        "Retro Classic"
+      ],
+      "weight_g": 22
+    },
+    {
+      "product_id": "LK022",
+      "product_name": "Hooper Cat Eye Tortoise LK022",
+      "brand_name": "Hooper",
+      "frame_shape": "Cat Eye",
+      "rim_type": "Full Rim",
+      "frame_material": "Metal",
+      "frame_color": "Tortoise",
+      "frame_size": "Wide",
+      "lens_width_mm": 62,
+      "bridge_mm": 17,
+      "temple_length_mm": 140,
+      "frame_width_mm": 141,
+      "price": 1499,
+      "image_url": "/api/frames/LK022.svg",
+      "side_image_url": "/api/frames/LK022-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Retro Classic"
+      ],
+      "weight_g": 23
+    },
+    {
+      "product_id": "LK023",
+      "product_name": "OJOS Clubmaster Gunmetal LK023",
+      "brand_name": "OJOS",
+      "frame_shape": "Clubmaster",
+      "rim_type": "Rimless",
+      "frame_material": "TR90",
+      "frame_color": "Gunmetal",
+      "frame_size": "Wide",
+      "lens_width_mm": 62,
+      "bridge_mm": 17,
+      "temple_length_mm": 141,
+      "frame_width_mm": 141,
+      "price": 1799,
+      "image_url": "/api/frames/LK023.svg",
+      "side_image_url": "/api/frames/LK023-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Executive"
+      ],
+      "weight_g": 24
+    },
+    {
+      "product_id": "LK024",
+      "product_name": "Lenskart STUDIO Geometric Gold LK024",
+      "brand_name": "Lenskart STUDIO",
+      "frame_shape": "Geometric",
+      "rim_type": "Rimless",
+      "frame_material": "Titanium",
+      "frame_color": "Gold",
+      "frame_size": "Wide",
+      "lens_width_mm": 62,
+      "bridge_mm": 18,
+      "temple_length_mm": 142,
+      "frame_width_mm": 142,
+      "price": 1999,
+      "image_url": "/api/frames/LK024.svg",
+      "side_image_url": "/api/frames/LK024-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Minimalist"
+      ],
+      "weight_g": 25
+    },
+    {
+      "product_id": "LK025",
+      "product_name": "Vincent Chase Rectangle Black LK025",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Rectangle",
+      "rim_type": "Full Rim",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Black",
+      "frame_size": "Wide",
+      "lens_width_mm": 62,
+      "bridge_mm": 18,
+      "temple_length_mm": 135,
+      "frame_width_mm": 142,
+      "price": 1299,
+      "image_url": "/api/frames/LK025.svg",
+      "side_image_url": "/api/frames/LK025-side.svg",
+      "style_vibes": [
+        "Executive",
+        "Minimalist"
+      ],
+      "weight_g": 14
+    },
+    {
+      "product_id": "LK026",
+      "product_name": "John Jacobs Square Crystal LK026",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Square",
+      "rim_type": "Half Rim",
+      "frame_material": "Acetate",
+      "frame_color": "Crystal",
+      "frame_size": "Wide",
+      "lens_width_mm": 63,
+      "bridge_mm": 17,
+      "temple_length_mm": 136,
+      "frame_width_mm": 143,
+      "price": 2999,
+      "image_url": "/api/frames/LK026.svg",
+      "side_image_url": "/api/frames/LK026-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Executive"
+      ],
+      "weight_g": 15
+    },
+    {
+      "product_id": "LK027",
+      "product_name": "Lenskart Air Round Rose Gold LK027",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Round",
+      "rim_type": "Rimless",
+      "frame_material": "Metal",
+      "frame_color": "Rose Gold",
+      "frame_size": "Wide",
+      "lens_width_mm": 63,
+      "bridge_mm": 18,
+      "temple_length_mm": 137,
+      "frame_width_mm": 144,
+      "price": 3499,
+      "image_url": "/api/frames/LK027.svg",
+      "side_image_url": "/api/frames/LK027-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Pastel Transparent"
+      ],
+      "weight_g": 16
+    },
+    {
+      "product_id": "LK028",
+      "product_name": "Hooper Oval Olive LK028",
+      "brand_name": "Hooper",
+      "frame_shape": "Oval",
+      "rim_type": "Full Rim",
+      "frame_material": "TR90",
+      "frame_color": "Olive",
+      "frame_size": "Wide",
+      "lens_width_mm": 63,
+      "bridge_mm": 18,
+      "temple_length_mm": 138,
+      "frame_width_mm": 144,
+      "price": 3999,
+      "image_url": "/api/frames/LK028.svg",
+      "side_image_url": "/api/frames/LK028-side.svg",
+      "style_vibes": [
+        "Minimalist",
+        "Retro Classic"
+      ],
+      "weight_g": 17
+    },
+    {
+      "product_id": "LK029",
+      "product_name": "OJOS Aviator Burgundy LK029",
+      "brand_name": "OJOS",
+      "frame_shape": "Aviator",
+      "rim_type": "Half Rim",
+      "frame_material": "Titanium",
+      "frame_color": "Burgundy",
+      "frame_size": "Wide",
+      "lens_width_mm": 64,
+      "bridge_mm": 17,
+      "temple_length_mm": 139,
+      "frame_width_mm": 145,
+      "price": 4499,
+      "image_url": "/api/frames/LK029.svg",
+      "side_image_url": "/api/frames/LK029-side.svg",
+      "style_vibes": [
+        "Sporty Light",
+        "Retro Classic"
+      ],
+      "weight_g": 18
+    },
+    {
+      "product_id": "LK030",
+      "product_name": "Lenskart STUDIO Cat Eye Transparent LK030",
+      "brand_name": "Lenskart STUDIO",
+      "frame_shape": "Cat Eye",
+      "rim_type": "Rimless",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Transparent",
+      "frame_size": "Wide",
+      "lens_width_mm": 64,
+      "bridge_mm": 18,
+      "temple_length_mm": 140,
+      "frame_width_mm": 146,
+      "price": 4999,
+      "image_url": "/api/frames/LK030.svg",
+      "side_image_url": "/api/frames/LK030-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Retro Classic"
+      ],
+      "weight_g": 19
+    },
+    {
+      "product_id": "LK031",
+      "product_name": "Vincent Chase Clubmaster Black LK031",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Clubmaster",
+      "rim_type": "Full Rim",
+      "frame_material": "Acetate",
+      "frame_color": "Black",
+      "frame_size": "Wide",
+      "lens_width_mm": 65,
+      "bridge_mm": 17,
+      "temple_length_mm": 141,
+      "frame_width_mm": 147,
+      "price": 1299,
+      "image_url": "/api/frames/LK031.svg",
+      "side_image_url": "/api/frames/LK031-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Executive"
+      ],
+      "weight_g": 20
+    },
+    {
+      "product_id": "LK032",
+      "product_name": "John Jacobs Geometric Tortoise LK032",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Geometric",
+      "rim_type": "Half Rim",
+      "frame_material": "Metal",
+      "frame_color": "Tortoise",
+      "frame_size": "Wide",
+      "lens_width_mm": 65,
+      "bridge_mm": 18,
+      "temple_length_mm": 142,
+      "frame_width_mm": 148,
+      "price": 1499,
+      "image_url": "/api/frames/LK032.svg",
+      "side_image_url": "/api/frames/LK032-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Minimalist"
+      ],
+      "weight_g": 21
+    },
+    {
+      "product_id": "LK033",
+      "product_name": "Lenskart Air Rectangle Gunmetal LK033",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Rectangle",
+      "rim_type": "Rimless",
+      "frame_material": "TR90",
+      "frame_color": "Gunmetal",
+      "frame_size": "Narrow",
+      "lens_width_mm": 55,
+      "bridge_mm": 17,
+      "temple_length_mm": 135,
+      "frame_width_mm": 127,
+      "price": 1799,
+      "image_url": "/api/frames/LK033.svg",
+      "side_image_url": "/api/frames/LK033-side.svg",
+      "style_vibes": [
+        "Executive",
+        "Minimalist"
+      ],
+      "weight_g": 22
+    },
+    {
+      "product_id": "LK034",
+      "product_name": "Hooper Square Gold LK034",
+      "brand_name": "Hooper",
+      "frame_shape": "Square",
+      "rim_type": "Rimless",
+      "frame_material": "Titanium",
+      "frame_color": "Gold",
+      "frame_size": "Medium",
+      "lens_width_mm": 58,
+      "bridge_mm": 17,
+      "temple_length_mm": 136,
+      "frame_width_mm": 133,
+      "price": 1999,
+      "image_url": "/api/frames/LK034.svg",
+      "side_image_url": "/api/frames/LK034-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Executive"
+      ],
+      "weight_g": 23
+    },
+    {
+      "product_id": "LK035",
+      "product_name": "OJOS Round Navy LK035",
+      "brand_name": "OJOS",
+      "frame_shape": "Round",
+      "rim_type": "Half Rim",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Navy",
+      "frame_size": "Medium",
+      "lens_width_mm": 60,
+      "bridge_mm": 17,
+      "temple_length_mm": 137,
+      "frame_width_mm": 137,
+      "price": 2499,
+      "image_url": "/api/frames/LK035.svg",
+      "side_image_url": "/api/frames/LK035-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Pastel Transparent"
+      ],
+      "weight_g": 24
+    },
+    {
+      "product_id": "LK036",
+      "product_name": "Lenskart STUDIO Oval Crystal LK036",
+      "brand_name": "Lenskart STUDIO",
+      "frame_shape": "Oval",
+      "rim_type": "Rimless",
+      "frame_material": "Acetate",
+      "frame_color": "Crystal",
+      "frame_size": "Medium",
+      "lens_width_mm": 61,
+      "bridge_mm": 18,
+      "temple_length_mm": 138,
+      "frame_width_mm": 140,
+      "price": 2999,
+      "image_url": "/api/frames/LK036.svg",
+      "side_image_url": "/api/frames/LK036-side.svg",
+      "style_vibes": [
+        "Minimalist",
+        "Retro Classic"
+      ],
+      "weight_g": 25
+    },
+    {
+      "product_id": "LK037",
+      "product_name": "Vincent Chase Aviator Rose Gold LK037",
+      "brand_name": "Vincent Chase",
+      "frame_shape": "Aviator",
+      "rim_type": "Full Rim",
+      "frame_material": "Metal",
+      "frame_color": "Rose Gold",
+      "frame_size": "Wide",
+      "lens_width_mm": 63,
+      "bridge_mm": 17,
+      "temple_length_mm": 139,
+      "frame_width_mm": 143,
+      "price": 3499,
+      "image_url": "/api/frames/LK037.svg",
+      "side_image_url": "/api/frames/LK037-side.svg",
+      "style_vibes": [
+        "Sporty Light",
+        "Retro Classic"
+      ],
+      "weight_g": 14
+    },
+    {
+      "product_id": "LK038",
+      "product_name": "John Jacobs Cat Eye Olive LK038",
+      "brand_name": "John Jacobs",
+      "frame_shape": "Cat Eye",
+      "rim_type": "Half Rim",
+      "frame_material": "TR90",
+      "frame_color": "Olive",
+      "frame_size": "Narrow",
+      "lens_width_mm": 54,
+      "bridge_mm": 17,
+      "temple_length_mm": 140,
+      "frame_width_mm": 125,
+      "price": 3999,
+      "image_url": "/api/frames/LK038.svg",
+      "side_image_url": "/api/frames/LK038-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Retro Classic"
+      ],
+      "weight_g": 15
+    },
+    {
+      "product_id": "LK039",
+      "product_name": "Lenskart Air Clubmaster Burgundy LK039",
+      "brand_name": "Lenskart Air",
+      "frame_shape": "Clubmaster",
+      "rim_type": "Rimless",
+      "frame_material": "Titanium",
+      "frame_color": "Burgundy",
+      "frame_size": "Medium",
+      "lens_width_mm": 57,
+      "bridge_mm": 17,
+      "temple_length_mm": 141,
+      "frame_width_mm": 131,
+      "price": 4499,
+      "image_url": "/api/frames/LK039.svg",
+      "side_image_url": "/api/frames/LK039-side.svg",
+      "style_vibes": [
+        "Retro Classic",
+        "Executive"
+      ],
+      "weight_g": 16
+    },
+    {
+      "product_id": "LK040",
+      "product_name": "Hooper Geometric Transparent LK040",
+      "brand_name": "Hooper",
+      "frame_shape": "Geometric",
+      "rim_type": "Full Rim",
+      "frame_material": "Stainless Steel",
+      "frame_color": "Transparent",
+      "frame_size": "Medium",
+      "lens_width_mm": 61,
+      "bridge_mm": 17,
+      "temple_length_mm": 142,
+      "frame_width_mm": 139,
+      "price": 4999,
+      "image_url": "/api/frames/LK040.svg",
+      "side_image_url": "/api/frames/LK040-side.svg",
+      "style_vibes": [
+        "Bold Statement",
+        "Minimalist"
+      ],
+      "weight_g": 17
+    }
+  ],
+  "stores": [
+    {
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "pincode": "400001",
+      "name": "Lenskart Fort Flagship",
+      "delivery_sla_days": 1,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "pincode": "110001",
+      "name": "Lenskart Connaught Place",
+      "delivery_sla_days": 1,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "pincode": "560001",
+      "name": "Lenskart MG Road",
+      "delivery_sla_days": 1,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "pincode": "500001",
+      "name": "Lenskart Banjara Hills",
+      "delivery_sla_days": 2,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "pincode": "600001",
+      "name": "Lenskart T Nagar",
+      "delivery_sla_days": 2,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "pincode": "411001",
+      "name": "Lenskart FC Road",
+      "delivery_sla_days": 2,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "pincode": "700001",
+      "name": "Lenskart Park Street",
+      "delivery_sla_days": 3,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    },
+    {
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "pincode": "380001",
+      "name": "Lenskart CG Road",
+      "delivery_sla_days": 2,
+      "home_eye_test": true,
+      "home_eye_test_fee": 99
+    }
+  ],
+  "stock": [
+    {
+      "product_id": "LK001",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK001",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK002",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 7,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK003",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK004",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 3,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK005",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 4,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK006",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 0,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK007",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK008",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 0,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK009",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK010",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 3,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK011",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 4,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK012",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK013",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 0,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK014",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 7,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK015",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK016",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 3,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK017",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 0,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK018",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK019",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK020",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 7,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK021",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK022",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 3,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK023",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 4,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK024",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK025",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK026",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 0,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 0,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK027",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK028",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 3,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK029",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 4,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK030",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK031",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK032",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 7,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK033",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK034",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 3,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK035",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 0,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK036",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 5,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK037",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 8,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 6,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 6,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK038",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 5,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 3,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 3,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 7,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 7,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK039",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 0,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-MUM",
+      "city": "Mumbai",
+      "qty": 7,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-DEL",
+      "city": "Delhi",
+      "qty": 6,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-BLR",
+      "city": "Bengaluru",
+      "qty": 4,
+      "delivery_sla_days": 1
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-HYD",
+      "city": "Hyderabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-CHE",
+      "city": "Chennai",
+      "qty": 8,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-PUN",
+      "city": "Pune",
+      "qty": 5,
+      "delivery_sla_days": 2
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-KOL",
+      "city": "Kolkata",
+      "qty": 8,
+      "delivery_sla_days": 3
+    },
+    {
+      "product_id": "LK040",
+      "store_id": "ST-AMD",
+      "city": "Ahmedabad",
+      "qty": 4,
+      "delivery_sla_days": 2
+    }
+  ],
+  "face_profiles": [
+    {
+      "id": "preset-wide-square",
+      "label": "Wide Square 142mm",
+      "face_shape": "Square",
+      "face_width_mm": 142,
+      "pd_mm": 66,
+      "recommended_size_band": "Wide",
+      "portrait": "wide-square"
+    },
+    {
+      "id": "preset-medium-oval",
+      "label": "Medium Oval 135mm",
+      "face_shape": "Oval",
+      "face_width_mm": 135,
+      "pd_mm": 62,
+      "recommended_size_band": "Medium",
+      "portrait": "medium-oval"
+    },
+    {
+      "id": "preset-narrow-heart",
+      "label": "Narrow Heart 126mm",
+      "face_shape": "Heart",
+      "face_width_mm": 126,
+      "pd_mm": 58,
+      "recommended_size_band": "Narrow",
+      "portrait": "narrow-heart"
+    },
+    {
+      "id": "preset-oblong",
+      "label": "Oblong 139mm",
+      "face_shape": "Oblong",
+      "face_width_mm": 139,
+      "pd_mm": 64,
+      "recommended_size_band": "Medium",
+      "portrait": "oblong"
+    }
+  ],
+  "lens_packages": [
+    {
+      "id": "zero-power-blu",
+      "name": "Zero Power Blu",
+      "price": 0,
+      "notes": "Plano blue-cut, included"
+    },
+    {
+      "id": "sv-antiglare",
+      "name": "Single Vision Anti-Glare",
+      "price": 800,
+      "notes": "Standard single vision"
+    },
+    {
+      "id": "astig-cyl",
+      "name": "Astigmatism Cylinder",
+      "price": 1200,
+      "notes": "For CYL ≠ 0"
+    },
+    {
+      "id": "high-index-167",
+      "name": "High-Index 1.67",
+      "price": 2500,
+      "notes": "For |SPH| >= 4.0"
+    },
+    {
+      "id": "polarised",
+      "name": "Polarised Sun",
+      "price": 1500,
+      "notes": "Polarised tint"
+    },
+    {
+      "id": "blue-cut",
+      "name": "Blue-Cut Comfort",
+      "price": 600,
+      "notes": "Screen blue-cut upgrade"
+    }
+  ]
+}

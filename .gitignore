@@ -1,0 +1,15 @@
+node_modules/
+client/node_modules/
+client/dist/
+.env
+.env.*
+!.env.example
+data/local/
+data/runtime/
+*.sqlite
+*.sqlite-journal
+.DS_Store
+coverage/
+npm-debug.log*
+.vite/
+*.log
