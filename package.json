@@ -8,10 +8,10 @@
   },
   "scripts": {
     "postinstall": "npm --prefix client install",
-    "build": "npm run build:client",
+    "build": "npm run build:client && node scripts/copy-public.js",
     "build:client": "npm --prefix client run build",
-    "start": "node server/src/index.js",
-    "dev": "node server/src/index.js",
+    "start": "node server.js",
+    "dev": "node server.js",
     "test": "node --require ./server/tests/isolate.js --test server/tests/fitcart.test.js",
     "eval": "node server/src/eval/runEval.js",
     "load-data": "node server/src/loadData.js"
