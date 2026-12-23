@@ -37,7 +37,7 @@ for (let i = 0; i < 40; i += 1) {
   const temple = 135 + (i % 8);
   const size = width < 130 ? 'Narrow' : width <= 140 ? 'Medium' : 'Wide';
   const priceBase = [1299, 1499, 1799, 1999, 2499, 2999, 3499, 3999, 4499, 4999][i % 10];
-  const tunedPrice = i === 16 ? 1899 : priceBase;
+  const tunedPrice = i === 16 ? 1899 : i === 24 ? 1299 : priceBase;
   const rim = i % 11 === 0 ? 'Rimless' : rims[i % 3];
   const id = `LK${String(i + 1).padStart(3, '0')}`;
   products.push({
@@ -47,7 +47,7 @@ for (let i = 0; i < 40; i += 1) {
     frame_shape: shape,
     rim_type: rim,
     frame_material: materials[i % materials.length],
-    frame_color: colors[i % colors.length],
+    frame_color: i === 24 ? 'Black' : colors[i % colors.length],
     frame_size: size,
     lens_width_mm: lens,
     bridge_mm: bridge,

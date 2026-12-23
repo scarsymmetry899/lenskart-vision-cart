@@ -14,7 +14,8 @@ module.exports = {
   RX_EXPIRY_MONTHS: 12,
   HIGH_POWER_SPH: 4.0,
   HOME_EYE_TEST_FEE: 99,
-  GEMINI_MODEL: 'gemini-2.5-flash',
+  GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+  GEMINI_FALLBACK_MODEL: process.env.GEMINI_FALLBACK_MODEL || 'gemini-2.0-flash-lite',
   COST_DETERMINISTIC_INR: 0.01,
   COST_GEMINI_INR: 0.05,
 };

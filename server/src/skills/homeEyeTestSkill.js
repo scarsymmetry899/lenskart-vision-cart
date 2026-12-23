@@ -19,7 +19,7 @@ async function homeEyeTestSkill(input = {}) {
   const started = Date.now();
   const city = input.city || input.intent?.city || 'Bengaluru';
   const store = storeForCity(input.catalog, city);
-  const available = Boolean(store?.home_eye_test);
+  const available = Boolean(store && (store.home_eye_test !== false));
   const pincode = input.pincode || store?.pincode || null;
   const slots = available ? nextSlots() : [];
   const fee = input.hasOrder ? 0 : HOME_EYE_TEST_FEE;
@@ -46,7 +46,7 @@ async function homeEyeTestSkill(input = {}) {
             date: slots[0].date,
             window: slots[0].window,
             fee_inr: fee,
-            label: `Lenskart Home Eye Test · ${store.city} ${pincode} · ${slots[0].date} ${slots[0].window} · ${fee === 0 ? 'Free with order' : `₹${fee}`}`,
+            label: `Lenskart Home Eye Test · ${store.city}${pincode ? ` ${pincode}` : ''} · ${slots[0].date} ${slots[0].window} · ${fee === 0 ? 'Free with order' : `₹${fee}`}`,
           }
         : null,
     },

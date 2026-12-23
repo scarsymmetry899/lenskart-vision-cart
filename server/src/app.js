@@ -5,6 +5,7 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { loadCatalog, getProduct } = require('./catalog');
+const { citySummaries } = require('./inventory');
 const { createSession, getSession, saveSession } = require('./sessionStore');
 const { snapshot } = require('./contextGraph');
 const { storageInfo } = require('./storage');
@@ -28,7 +29,9 @@ function createApp() {
       catalog_source: catalog.source,
       products: catalog.products.length,
       stores: catalog.stores.length,
+      stock_mode: catalog.stockMode,
       gemini: Boolean(process.env.GEMINI_API_KEY),
+      gemini_model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
       storage: storageInfo(),
     });
   });
@@ -40,7 +43,7 @@ function createApp() {
     res.json({
       sessionId: session.id,
       face_profiles: catalog.face_profiles,
-      stores: catalog.stores,
+      cities: catalog.cities || citySummaries(catalog.stores),
       lens_packages: catalog.lens_packages,
       catalog_source: catalog.source,
       product_count: catalog.products.length,
@@ -157,7 +160,12 @@ function createApp() {
       graph: snapshot(session.graph),
       traces: session.traces,
       guard: session.lastGuard,
-      economics: session.economics,
+      economics: {
+        ...session.economics,
+        gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
+        gemini_model: session.economics.gemini_model || process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+        gemini_calls: Number(session.economics.gemini_calls || 0),
+      },
       pendingHitl: session.pendingHitl,
       messages: session.messages,
     });

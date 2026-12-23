@@ -149,12 +149,28 @@ export default function TryOnStage({
 
   useEffect(() => {
     if (!uploadedImage) return undefined;
+    let cancelled = false;
     const img = new Image();
-    img.onload = () => {
+    img.onload = async () => {
+      if (cancelled) return;
       imgRef.current = img;
+      setStatus('Photo uploaded · analysing face');
+      try {
+        const { analyzeUploadedPhoto } = await import('../lib/faceScan');
+        const measured = await analyzeUploadedPhoto(uploadedImage);
+        if (!cancelled && measured) {
+          poseRef.current = { ...measured.landmarks, face_width_mm: measured.face_width_mm };
+          onMeasured?.(measured);
+          setStatus(measured.fallback ? 'Photo uploaded · fallback measurements' : 'Photo uploaded · FaceLandmarker');
+        }
+      } catch {
+        if (!cancelled) setStatus('Photo uploaded · using portrait fallback');
+      }
     };
     img.src = uploadedImage;
-    return undefined;
+    return () => {
+      cancelled = true;
+    };
   }, [uploadedImage]);
 
   const badge = product && face

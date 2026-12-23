@@ -14,8 +14,14 @@ const { guardMutatingAction } = require('../src/guard/policyGuard');
 const { loadCatalog } = require('../src/catalog');
 const { createApp } = require('../src/app');
 const { runEvalSuite } = require('../src/eval/runEval');
-const { parseCsv } = require('../src/loadData');
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseCsv, coerceProduct } = require('../src/loadData');
 const { isExactFit } = require('../src/harmony');
+const { normalizeStore, inferStyleVibes, stockCoversCatalog } = require('../src/inventory');
+const { productMatchesColor, parseColor } = require('../src/colors');
+const { estimateLensPrice } = require('../src/lensEstimate');
+const { LOCAL_DATA_DIR } = require('../src/config');
 
 const catalog = loadCatalog();
 const face = { face_shape: 'Oval', face_width_mm: 135, pd_mm: 62 };
@@ -200,6 +206,8 @@ describe('api integration', () => {
   it('chat + HITL home eye test + cart + checkout', async () => {
     const boot = await req('/api/bootstrap');
     const sessionId = boot.data.sessionId;
+    assert.ok(Array.isArray(boot.data.cities));
+    assert.equal(boot.data.stores, undefined);
     const faceRes = await req('/api/session/face', {
       method: 'POST',
       body: { sessionId, presetId: 'preset-medium-oval', city: 'Pune', message: 'suggest frames' },
@@ -245,6 +253,136 @@ describe('api integration', () => {
 
     const poison = await req('/api/guard/poison-test', { method: 'POST', body: { sessionId } });
     assert.equal(poison.data.verdict.verdict, 'GUARD_BLOCKED');
+  });
+});
+
+describe('real catalog schema', () => {
+  it('parses Rs budgets with commas and black colour aliases', async () => {
+    const r = await parseIntentSkill({
+      message: 'black rectangle frames for a wide face, under Rs 2,000, blue-cut lenses, delivered to Pune by Friday',
+    });
+    assert.equal(r.output.budget, 2000);
+    assert.equal(r.output.color, 'black');
+    assert.equal(r.output.shape, 'Rectangle');
+    assert.equal(r.output.lensType, 'blue-cut');
+    assert.equal(r.output.city, 'Pune');
+    assert.equal(parseColor('matte black jet frames'), 'black');
+    assert.equal(productMatchesColor({ frame_color: 'Jet Black', product_name: 'Air Black' }, 'black'), true);
+    assert.equal(productMatchesColor({ frame_color: 'Rose Gold', product_name: 'Rose Gold Rim' }, 'black'), false);
+  });
+
+  it('infers style vibes and defaults home eye test on real store rows', () => {
+    const vibes = inferStyleVibes({
+      frame_shape: 'Rectangle',
+      rim_type: 'Rimless',
+      frame_material: 'Metal',
+      frame_color: 'Gunmetal',
+      brand_name: 'Lenskart Air',
+    });
+    assert.ok(vibes.includes('Executive'));
+    assert.ok(vibes.includes('Sporty Light'));
+    const store = normalizeStore({
+      store_code: 'ST99',
+      name: 'FC Road',
+      city: 'Pune',
+      state: 'MH',
+      zone: 'West',
+      format: 'COCO',
+      status: 'Active',
+      lat: '18.5',
+      lon: '73.8',
+    });
+    assert.equal(store.home_eye_test, true);
+    assert.equal(store.store_id, 'ST99');
+    const product = coerceProduct({
+      product_id: 'REAL1',
+      product_name: 'Hustlr Black Rectangle',
+      brand_name: 'Lenskart Hustlr',
+      frame_shape: 'Rectangle',
+      rim_type: 'Full Rim',
+      frame_material: 'TR90',
+      frame_color: 'Black',
+      frame_size: 'Medium',
+      lens_width_mm: '52',
+      bridge_mm: '18',
+      temple_length_mm: '140',
+      frame_width_mm: '136',
+      price: '1499',
+    });
+    assert.ok(product.style_vibes.length > 0);
+  });
+
+  it('filters frame + lens totals against budget and ranks black frames', async () => {
+    const localCatalog = {
+      products: [
+        { product_id: 'B1', product_name: 'Black Rectangle', brand_name: 'VC', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'Acetate', frame_color: 'Black', frame_width_mm: 136, lens_width_mm: 52, bridge_mm: 18, temple_length_mm: 140, price: 1299, style_vibes: ['Minimalist'] },
+        { product_id: 'R1', product_name: 'Rose Gold Rectangle', brand_name: 'VC', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'Metal', frame_color: 'Rose Gold', frame_width_mm: 136, lens_width_mm: 52, bridge_mm: 18, temple_length_mm: 140, price: 1299, style_vibes: ['Executive'] },
+        { product_id: 'B2', product_name: 'Black Rectangle Premium', brand_name: 'VC', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'Acetate', frame_color: 'Black', frame_width_mm: 137, lens_width_mm: 53, bridge_mm: 18, temple_length_mm: 140, price: 1899, style_vibes: ['Minimalist'] },
+      ],
+      stores: [normalizeStore({ store_code: 'P1', name: 'Pune', city: 'Pune', status: 'Active' })],
+      stock: [],
+      stockMode: 'derived',
+      stockIndex: new Map(),
+    };
+    const r = await catalogRetrievalSkill({
+      catalog: localCatalog,
+      face: { face_shape: 'Square', face_width_mm: 136, pd_mm: 63 },
+      intent: { city: 'Pune', budget: 2000, shape: 'Rectangle', color: 'black', lensType: 'blue-cut' },
+      lensType: 'blue-cut',
+    });
+    assert.ok(r.output.candidates.length > 0);
+    assert.equal(r.output.candidates[0].frame_color, 'Black');
+    for (const c of r.output.candidates) {
+      assert.equal(c.frame_color, 'Black');
+      assert.ok(c.price + estimateLensPrice({ lensType: 'blue-cut' }) <= 2000);
+    }
+    assert.equal(r.output.candidates.some((c) => c.product_id === 'B2'), false);
+  });
+
+  it('loads real-schema catalog/stores without stock or home_eye_test and stays searchable', async () => {
+    fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+    const products = [
+      coerceProduct({
+        product_id: 'REAL100',
+        product_name: 'Air Black Rectangle',
+        brand_name: 'Lenskart Air',
+        frame_shape: 'Rectangle',
+        rim_type: 'Full Rim',
+        frame_material: 'TR90',
+        frame_color: 'Black',
+        frame_size: 'Wide',
+        lens_width_mm: '54',
+        bridge_mm: '18',
+        temple_length_mm: '142',
+        frame_width_mm: '142',
+        price: '1299',
+      }),
+    ];
+    const stores = [normalizeStore({
+      store_code: 'PUNE1', name: 'FC Road', city: 'Pune', state: 'MH', zone: 'West', format: 'FOFO', status: 'Active', lat: 18.5, lon: 73.8,
+    })];
+    fs.writeFileSync(path.join(LOCAL_DATA_DIR, 'catalog.json'), JSON.stringify({ products }));
+    fs.writeFileSync(path.join(LOCAL_DATA_DIR, 'stores.json'), JSON.stringify({ stores }));
+    const staleStock = path.join(LOCAL_DATA_DIR, 'stock.json');
+    if (fs.existsSync(staleStock)) fs.unlinkSync(staleStock);
+    try {
+      const loaded = loadCatalog();
+      assert.equal(loaded.source, 'local');
+      assert.equal(loaded.stockMode, 'derived');
+      assert.equal(stockCoversCatalog(loaded.stock, loaded.products), false);
+      const retrieved = await catalogRetrievalSkill({
+        catalog: loaded,
+        face: { face_shape: 'Square', face_width_mm: 142, pd_mm: 66 },
+        intent: { city: 'Pune', shape: 'Rectangle', color: 'black' },
+      });
+      assert.ok(retrieved.output.candidates.length > 0);
+      assert.equal(retrieved.output.candidates[0].stock.in_stock, true);
+      const home = await homeEyeTestSkill({ catalog: loaded, city: 'Pune' });
+      assert.equal(home.output.available, true);
+      assert.equal(home.output.proposal.type, 'book_home_eye_test');
+    } finally {
+      fs.rmSync(LOCAL_DATA_DIR, { recursive: true, force: true });
+    }
   });
 });
 

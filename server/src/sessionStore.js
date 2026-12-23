@@ -22,7 +22,14 @@ function createSession(id) {
     graph: emptyGraph(),
     pendingHitl: null,
     lastGuard: null,
-    economics: { turns: 0, cost_inr: 0, latency_ms: 0 },
+    economics: {
+      turns: 0,
+      cost_inr: 0,
+      latency_ms: 0,
+      gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
+      gemini_model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      gemini_calls: 0,
+    },
     ttsMuted: false,
   };
   persist(sessions);

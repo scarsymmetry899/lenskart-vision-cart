@@ -1,26 +1,39 @@
 const WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
-let landmarkerPromise = null;
+let videoLandmarkerPromise = null;
+let imageLandmarkerPromise = null;
+
+async function createLandmarker(runningMode) {
+  const vision = await import('@mediapipe/tasks-vision');
+  const fileset = await vision.FilesetResolver.forVisionTasks(WASM);
+  return vision.FaceLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: MODEL, delegate: 'GPU' },
+    runningMode,
+    numFaces: 1,
+    outputFaceBlendshapes: false,
+    outputFacialTransformationMatrixes: true,
+  });
+}
 
 export async function getLandmarker() {
-  if (!landmarkerPromise) {
-    landmarkerPromise = (async () => {
-      const vision = await import('@mediapipe/tasks-vision');
-      const fileset = await vision.FilesetResolver.forVisionTasks(WASM);
-      return vision.FaceLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: MODEL, delegate: 'GPU' },
-        runningMode: 'VIDEO',
-        numFaces: 1,
-        outputFaceBlendshapes: false,
-        outputFacialTransformationMatrixes: true,
-      });
-    })().catch((err) => {
-      landmarkerPromise = null;
+  if (!videoLandmarkerPromise) {
+    videoLandmarkerPromise = createLandmarker('VIDEO').catch((err) => {
+      videoLandmarkerPromise = null;
       throw err;
     });
   }
-  return landmarkerPromise;
+  return videoLandmarkerPromise;
+}
+
+export async function getImageLandmarker() {
+  if (!imageLandmarkerPromise) {
+    imageLandmarkerPromise = createLandmarker('IMAGE').catch((err) => {
+      imageLandmarkerPromise = null;
+      throw err;
+    });
+  }
+  return imageLandmarkerPromise;
 }
 
 function dist(a, b) {
@@ -79,6 +92,87 @@ export function measureFace(landmarks) {
     },
     source: 'webcam',
   };
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function fallbackMeasureFromImage(img) {
+  const canvas = document.createElement('canvas');
+  const w = 320;
+  const h = Math.round((img.height / Math.max(img.width, 1)) * w) || 320;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+  const { data } = ctx.getImageData(0, 0, w, h);
+  let minX = w;
+  let maxX = 0;
+  let minY = h;
+  let maxY = 0;
+  let count = 0;
+  for (let y = 0; y < h; y += 2) {
+    for (let x = 0; x < w; x += 2) {
+      const i = (y * w + x) * 4;
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const skin = r > 80 && g > 40 && b > 20 && r > g && r > b && (r - g) > 12;
+      if (!skin) continue;
+      count += 1;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  const facePx = Math.max(40, maxX - minX);
+  const faceHeight = Math.max(40, maxY - minY);
+  const ratio = faceHeight / facePx;
+  let faceShape = 'Oval';
+  if (ratio >= 1.48) faceShape = 'Oblong';
+  else if (ratio <= 1.16) faceShape = 'Square';
+  else if (ratio <= 1.22) faceShape = 'Round';
+  const faceWidthMm = Math.min(155, Math.max(118, Math.round(118 + (facePx / w) * 40)));
+  return {
+    face_shape: faceShape,
+    face_width_mm: faceWidthMm,
+    pd_mm: Math.round(faceWidthMm * 0.46),
+    source: 'upload',
+    fallback: true,
+    landmarks: {
+      leftEye: { x: 0.38, y: 0.42 },
+      rightEye: { x: 0.62, y: 0.42 },
+      nose: { x: 0.5, y: 0.52 },
+      eyeMid: { x: 0.5, y: 0.42 },
+      roll: 0,
+      yaw: 0,
+      faceWidthNorm: facePx / w,
+    },
+    analyzed_pixels: count,
+  };
+}
+
+export async function analyzeUploadedPhoto(src) {
+  const img = await loadImage(src);
+  try {
+    const landmarker = await getImageLandmarker();
+    const result = landmarker.detect(img);
+    const measured = measureFace(result.faceLandmarks?.[0]);
+    if (measured) {
+      measured.source = 'upload';
+      return measured;
+    }
+  } catch {
+    // Fall through to pixel analysis when FaceLandmarker is offline.
+  }
+  return fallbackMeasureFromImage(img);
 }
 
 export function drawFallbackFace(canvas, portrait = 'medium-oval') {

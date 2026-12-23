@@ -44,7 +44,13 @@ async function runTurn(session, payload = {}) {
     const preset = payload.presetId
       ? catalog.face_profiles.find((p) => p.id === payload.presetId)
       : null;
-    const faceResult = record(await faceFitSkill({ face: payload.face || preset, source: payload.face ? 'scan' : 'preset' }));
+    const faceSource = payload.face?.source
+      || (payload.presetId && !payload.face ? 'preset' : null)
+      || (payload.face ? 'scan' : 'preset');
+    const faceResult = record(await faceFitSkill({
+      face: payload.face || preset,
+      source: faceSource === 'webcam' ? 'scan' : faceSource,
+    }));
     session.graph.shopperFace = faceResult.output;
   }
 
@@ -111,6 +117,8 @@ async function runTurn(session, payload = {}) {
     styleVibe: session.graph.styleConstraints.vibe,
     city: session.graph.styleConstraints.city,
     budget: session.graph.styleConstraints.budget,
+    lensType: session.graph.styleConstraints.lensType,
+    prescription: session.graph.prescription,
   }));
   session.graph.candidateFrames = retrieval.output.candidates;
   session.graph.storeDelivery = {
@@ -139,12 +147,16 @@ async function runTurn(session, payload = {}) {
     }));
     session.pendingHitl = home.output.proposal
       ? { ...home.output.proposal, skill: 'homeEyeTestSkill' }
-      : { type: 'collect_prescription' };
+      : {
+          type: 'collect_prescription',
+          label: 'Add your SPH / CYL / AXIS / PD in the prescription panel, then confirm to continue.',
+        };
   } else if (session.pendingHitl?.type === 'book_home_eye_test' || session.pendingHitl?.type === 'collect_prescription') {
     session.pendingHitl = null;
   }
 
   let reply = replyForRecommend(session.graph.shopperFace, retrieval.output.candidates, intent, rxSkill.output);
+  if (retrieval.output.budget_tradeoff) reply += ` ${retrieval.output.budget_tradeoff}`;
   if (rxSkill.output.needs_home_eye_test) {
     reply += home?.output.available
       ? ` Prescription is missing or older than 12 months. I can book a Lenskart Home Eye Test in ${home.output.city} — please confirm the slot before I reserve it.`
@@ -182,16 +194,26 @@ async function runTurn(session, payload = {}) {
         face: session.graph.shopperFace,
         lens: rxSkill.output.lens,
       });
+      session.economics.gemini_calls = Number(session.economics.gemini_calls || 0) + 1;
+      session.economics.gemini_model = enhanced?.model_tier || process.env.GEMINI_MODEL || 'gemini-2.0-flash';
       if (enhanced?.ok && enhanced.text) {
         reply = `${enhanced.text} ${reply}`;
-        modelTier = 'gemini-2.5-flash';
+        modelTier = enhanced.model_tier;
         geminiCost = enhanced.cost_inr;
         record({
           skill: 'geminiEnhance',
           latency_ms: enhanced.latency_ms,
-          model_tier: 'gemini-2.5-flash',
+          model_tier: enhanced.model_tier,
           cost_inr: enhanced.cost_inr,
           output: { text: enhanced.text },
+        });
+      } else {
+        record({
+          skill: 'geminiEnhance',
+          latency_ms: enhanced?.latency_ms || 0,
+          model_tier: enhanced?.model_tier || 'gemini',
+          cost_inr: 0,
+          output: { ok: false, status: enhanced?.status || null },
         });
       }
     } catch {
@@ -318,7 +340,15 @@ async function confirmHitl(session, payload = {}) {
     return executeCheckout(session, { hitl_confirmed: true });
   }
 
-  return { ok: false, reply: 'Unknown confirmation type.' };
+  if (pending.type === 'collect_prescription') {
+    session.pendingHitl = null;
+    const reply = 'Please enter SPH, CYL, AXIS and PD in the prescription panel. I will use those values before adding a frame to the verified cart.';
+    session.messages.push({ role: 'assistant', text: reply });
+    touch(session.graph);
+    return { ok: true, reply };
+  }
+
+  return { ok: false, reply: 'That confirmation is no longer pending. Ask me to recommend frames or add your prescription to continue.' };
 }
 
 async function executeCheckout(session, { hitl_confirmed }) {
@@ -383,6 +413,8 @@ function assemble(session, extra) {
       last_turn_cost_inr: extra.cost || null,
       model_tier: extra.modelTier || 'deterministic',
       gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
+      gemini_model: session.economics.gemini_model || process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      gemini_calls: Number(session.economics.gemini_calls || 0),
     },
     catalogSource: extra.catalog?.source,
     messages: session.messages,

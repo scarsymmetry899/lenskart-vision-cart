@@ -2,7 +2,7 @@
 
 Agentic eyewear shopping for the **Lenskart × GrowthX Vision Hack, Track 04**. FitCart scans a face, retrieves frames inside a ±5 mm true-size window, auto-selects lens packages, and checks out through a verified cart with an independent policy guard.
 
-The app runs with **one command** on the synthetic demo catalog. No API key is required. If `GEMINI_API_KEY` is present, replies can be lightly rewritten by Gemini 2.5 Flash; skills, retrieval, pricing, and guardrails stay deterministic.
+The app runs with **one command** on the synthetic demo catalog. No API key is required. If `GEMINI_API_KEY` is present, replies can be lightly rewritten by Gemini (`GEMINI_MODEL`, default `gemini-2.0-flash`, with `gemini-2.0-flash-lite` fallback); skills, retrieval, pricing, and guardrails stay deterministic.
 
 ## 1-command run
 
@@ -24,6 +24,8 @@ npm run load-data -- --catalog ./catalog.csv --stores ./stores.csv --stock ./sto
 ```
 
 Loaded files land in gitignored `data/local/`. Restart `npm start` to serve the new catalog. Demo data remains in `data/demo_catalog.json` (40 frames, 8 Indian cities/stores, 4 preset faces).
+
+`--stock` is optional. If it is omitted, or the stock file does not cover the loaded product IDs, FitCart derives deterministic city/warehouse availability and 1–5 day SLAs so every loaded frame stays searchable by city. Real `stores.csv` rows (`store_code,name,city,state,zone,format,status,lat,lon`) are normalised automatically; active stores default to Home Eye Test when that column is absent. Style vibes are inferred from shape, rim, material, colour, brand, and collection.
 
 Catalog headers:
 
@@ -81,7 +83,7 @@ Seven typed skills live in `server/src/skills/`. `server/src/guard/policyGuard.j
 | Path | Model tier | Typical latency | Unit cost |
 | --- | --- | --- | --- |
 | Default (no key) | Deterministic skills | ~5–40 ms / turn | ~₹0.01–₹0.04 |
-| Optional Gemini | Gemini 2.5 Flash rewrite | +200–600 ms | ~₹0.02–₹0.08 / order |
+| Optional Gemini | Gemini 2.0 Flash rewrite | +200–600 ms | ~₹0.02–₹0.08 / order |
 
 Storage writes to `data/runtime/`, then `/tmp/fitcart-ai`, then in-memory if the host filesystem is read-only.
 

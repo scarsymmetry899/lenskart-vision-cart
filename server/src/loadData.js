@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { LOCAL_DATA_DIR } = require('./config');
+const { normalizeStore, normalizeStockRow, inferStyleVibes } = require('./inventory');
 
 function parseArgs(argv) {
   const out = {};
@@ -73,7 +74,11 @@ function coerceProduct(row) {
     price: num('price'),
     image_url: row.image_url || `/api/frames/${row.product_id}.svg`,
     side_image_url: row.side_image_url || `/api/frames/${row.product_id}-side.svg`,
-    style_vibes: row.style_vibes ? String(row.style_vibes).split('|') : [],
+    collection: row.collection || '',
+    style_vibes: inferStyleVibes({
+      ...row,
+      style_vibes: row.style_vibes ? String(row.style_vibes).split('|').map((v) => v.trim()).filter(Boolean) : [],
+    }),
   };
 }
 
@@ -101,15 +106,19 @@ function main() {
   }
   if (args.stores) {
     const rows = loadFile(args.stores);
-    const stores = Array.isArray(rows) ? rows : rows.stores;
+    const stores = (Array.isArray(rows) ? rows : rows.stores).map(normalizeStore);
     fs.writeFileSync(path.join(LOCAL_DATA_DIR, 'stores.json'), JSON.stringify({ stores }, null, 2));
     summary.stores = stores.length;
   }
   if (args.stock) {
     const rows = loadFile(args.stock);
-    const stock = Array.isArray(rows) ? rows : rows.stock;
+    const stock = (Array.isArray(rows) ? rows : rows.stock).map(normalizeStockRow);
     fs.writeFileSync(path.join(LOCAL_DATA_DIR, 'stock.json'), JSON.stringify({ stock }, null, 2));
     summary.stock = stock.length;
+  } else if (args.catalog) {
+    const stockPath = path.join(LOCAL_DATA_DIR, 'stock.json');
+    if (fs.existsSync(stockPath)) fs.unlinkSync(stockPath);
+    summary.stock = 'derived';
   }
   if (args.customers) {
     const rows = loadFile(args.customers);
@@ -134,4 +143,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { parseCsv, coerceProduct, parseArgs };
+module.exports = { parseCsv, coerceProduct, parseArgs, normalizeStore };

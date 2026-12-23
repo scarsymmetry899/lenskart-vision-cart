@@ -1,5 +1,7 @@
 'use strict';
 
+const { parseColor } = require('../colors');
+
 const CITIES = ['Mumbai', 'Delhi', 'Bengaluru', 'Bangalore', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata', 'Ahmedabad'];
 const CITY_CANON = { Bangalore: 'Bengaluru' };
 const SHAPES = ['Rectangle', 'Square', 'Round', 'Oval', 'Aviator', 'Cat Eye', 'Clubmaster', 'Geometric'];
@@ -40,10 +42,12 @@ function normalize(text) {
 }
 
 function parseBudget(text) {
-  const m = text.match(/(?:under|below|upto|up to|max|budget(?: of)?|within)\s*₹?\s*(\d{3,6})/i)
-    || text.match(/₹\s*(\d{3,6})/i)
-    || text.match(/(\d{3,6})\s*(?:rs|rupees|inr)?\s*(?:ke\s*)?(?:under|andar|tak|max)/i)
-    || text.match(/(\d{3,6})\s*(?:rs|rupees|inr)/i);
+  const cleaned = String(text || '').replace(/(\d),(\d)/g, '$1$2');
+  const m = cleaned.match(/(?:under|below|upto|up to|max|budget(?: of)?|within)\s*(?:₹|rs\.?|inr)?\s*(\d{3,6})/i)
+    || cleaned.match(/₹\s*(\d{3,6})/i)
+    || cleaned.match(/(\d{3,6})\s*(?:rs|rupees|inr)?\s*(?:ke\s*)?(?:under|andar|tak|max)/i)
+    || cleaned.match(/(?:rs\.?|inr)\s*(\d{3,6})/i)
+    || cleaned.match(/(\d{3,6})\s*(?:rs|rupees|inr)/i);
   return m ? Number(m[1]) : null;
 }
 
@@ -185,6 +189,7 @@ async function parseIntentSkill(input = {}) {
     deadline_days: null,
     dimensions: parseDimensions(text),
     lensType: parseLensType(text),
+    color: parseColor(text),
     shape: parseShape(text),
     vibe: parseVibe(text) || input.styleVibe || null,
     prescription: parsePrescription(text),

@@ -42,8 +42,9 @@ export default function App() {
   const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
   const [health, setHealth] = useState(null);
-  const chatEnd = useRef(null);
+  const chatListRef = useRef(null);
   const recogRef = useRef(null);
+  const [cities, setCities] = useState(CITIES.map((city) => ({ city, store_count: 1, home_eye_test: true })));
 
   const portrait = useMemo(
     () => profiles.find((p) => p.id === presetId)?.portrait || 'medium-oval',
@@ -56,12 +57,15 @@ export default function App() {
       setSessionId(boot.sessionId);
       setProfiles(boot.face_profiles);
       setGraph(boot.graph);
+      if (boot.cities?.length) setCities(boot.cities);
       setHealth(await api.health());
     })();
   }, []);
 
   useEffect(() => {
-    chatEnd.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = chatListRef.current;
+    if (!el || messages.length === 0) return;
+    el.scrollTop = el.scrollHeight;
   }, [messages]);
 
   function speak(text) {
@@ -113,6 +117,10 @@ export default function App() {
         prescription: parsedRx(),
       });
       if (nextFace) setFace(nextFace);
+      else if (nextPreset) {
+        const preset = profiles.find((p) => p.id === nextPreset);
+        if (preset) setFace({ ...preset, source: 'preset' });
+      }
       applyTurn(data);
     } finally {
       setBusy(false);
@@ -200,6 +208,16 @@ export default function App() {
     const url = URL.createObjectURL(file);
     setUploadedImage(url);
     setCameraOn(false);
+    try {
+      const { analyzeUploadedPhoto } = await import('./lib/faceScan');
+      const measured = await analyzeUploadedPhoto(url);
+      if (measured) {
+        setFace(measured);
+        await applyFace(measured);
+      }
+    } catch {
+      setMessages((m) => [...m, { role: 'assistant', text: 'I could not read that photo. Try another portrait or pick a preset face.' }]);
+    }
   }
 
   return (
@@ -256,8 +274,9 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setPresetId(p.id);
-                  setFace(p);
+                  setFace({ ...p, source: 'preset' });
                   setCameraOn(false);
+                  setUploadedImage(null);
                   applyFace(null, p.id);
                 }}
                 className={`rounded-xl border px-2 py-2 text-left text-xs ${presetId === p.id ? 'border-teal bg-teal/10' : 'border-slate-200'}`}
@@ -286,7 +305,7 @@ export default function App() {
           <label className="block text-sm font-semibold">
             Delivery city
             <select value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2">
-              {CITIES.map((c) => <option key={c}>{c}</option>)}
+              {cities.map((c) => <option key={c.city} value={c.city}>{c.city}{c.store_count ? ` · ${c.store_count} stores` : ''}</option>)}
             </select>
           </label>
           <div className="space-y-2">
@@ -321,7 +340,7 @@ export default function App() {
               </button>
             </div>
           </div>
-          <div className="mt-3 flex-1 space-y-3 overflow-y-auto rounded-2xl bg-mist p-3">
+          <div ref={chatListRef} className="mt-3 flex-1 space-y-3 overflow-y-auto rounded-2xl bg-mist p-3 max-h-[420px]">
             {messages.length === 0 && (
               <p className="text-sm text-slate-500">Ask in English or Hinglish: “rectangle frames under ₹2000 delivered to Pune by Friday with blue-cut”.</p>
             )}
@@ -330,7 +349,6 @@ export default function App() {
                 {m.text}
               </div>
             ))}
-            <div ref={chatEnd} />
           </div>
           <form
             className="mt-3 flex gap-2"
@@ -345,7 +363,7 @@ export default function App() {
           {pendingHitl && (
             <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3">
               <p className="text-sm font-semibold">Human-in-the-loop confirmation</p>
-              <p className="text-sm mt-1">{pendingHitl.label || pendingHitl.type}</p>
+              <p className="text-sm mt-1">{pendingHitl.label || (pendingHitl.type === 'collect_prescription' ? 'Add your prescription details to continue.' : pendingHitl.type === 'checkout' ? 'Confirm sandbox checkout and Lenskart account handoff' : pendingHitl.type)}</p>
               <button type="button" onClick={confirmHitl} className="mt-2 rounded-xl bg-navy px-3 py-2 text-sm font-semibold text-white">
                 Confirm
               </button>
