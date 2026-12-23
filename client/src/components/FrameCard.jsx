@@ -1,9 +1,8 @@
+import { cardFitLabel, fitStatus, fitToneClass } from '../lib/fitLabel';
+
 export default function FrameCard({ frame, active = false, onView3D, onTryOn, onAdd }) {
-  const exact = frame.fit_delta_mm != null && Math.abs(frame.fit_delta_mm) <= 1;
-  const delta = frame.fit_delta_mm;
-  const fitLabel = frame.frame_width_mm
-    ? `${frame.frame_width_mm}mm · ${delta == null ? 'fit' : `${delta > 0 ? '+' : ''}${delta}mm ${exact ? 'Exact Fit' : 'in window'}`}`
-    : 'Fit pending';
+  const fit = fitStatus(frame.fit_delta_mm);
+  const fitLabel = cardFitLabel(frame.frame_width_mm, frame.fit_delta_mm);
 
   return (
     <article className={`overflow-hidden rounded-3xl border bg-white shadow-sm ${active ? 'border-cyan ring-2 ring-cyan/30' : 'border-slate-200/80'}`}>
@@ -16,7 +15,7 @@ export default function FrameCard({ frame, active = false, onView3D, onTryOn, on
         <h3 className="mt-1 text-base font-semibold leading-snug text-obsidian">{frame.product_name}</h3>
         <p className="mt-2 text-xl font-semibold text-obsidian">₹{Number(frame.price).toLocaleString('en-IN')}</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <span className={exact ? 'badge-verified' : 'inline-flex rounded-full bg-cyan/10 px-2.5 py-1 text-xs font-semibold text-cyan'}>
+          <span className={fitToneClass(fit.tone)}>
             {fitLabel}
           </span>
           {frame.stock && (

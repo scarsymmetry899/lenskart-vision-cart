@@ -19,8 +19,10 @@ async function enhanceReply({ apiKey, intent, frames, face, lens }) {
   if (!apiKey) return null;
   const started = Date.now();
   const prompt = [
-    'You are FitCart AI, a concise optical stylist.',
+    'You are FitCart AI, a concise optical stylist for online shopping.',
     'Reply in 2 sentences max. Do not invent prices, stock, or discounts.',
+    'Never tell the shopper to visit a physical store, showroom, or outlet to try frames on.',
+    'Keep the shopper in FitCart AI: invite them to try the frame in the 3D Studio or AR Try-On here, add it to the Verified Cart, or book a Lenskart Home Eye Test.',
     `Face: ${face ? `${face.face_shape} ${face.face_width_mm}mm` : 'unknown'}`,
     `Intent: ${intent?.action} city=${intent?.city || ''} budget=${intent?.budget || ''}`,
     `Lens: ${lens?.name || 'pending'}`,

@@ -19,7 +19,7 @@ const { runEvalSuite } = require('../src/eval/runEval');
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseCsv, coerceProduct } = require('../src/loadData');
-const { isExactFit } = require('../src/harmony');
+const { isExactFit, fitBadge } = require('../src/harmony');
 const { normalizeStore, inferStyleVibes, stockCoversCatalog } = require('../src/inventory');
 const { productMatchesColor, parseColor } = require('../src/colors');
 const { estimateLensPrice } = require('../src/lensEstimate');
@@ -45,6 +45,15 @@ describe('skills', () => {
     const r = await faceFitSkill({ face: { face_shape: 'Round', face_width_mm: 135, pd_mm: 62 } });
     assert.equal(r.output.recommended_size_band, 'Medium');
     assert.ok(r.output.harmony_shapes.includes('Rectangle'));
+  });
+
+  it('labels a fit outside 5 mm without calling it in window', () => {
+    const label = fitBadge(153, 135);
+    assert.match(label, /\+18mm Outside ±5mm Fit/);
+    assert.doesNotMatch(label, /in window/i);
+    assert.match(fitBadge(128, 135), /-7mm Outside ±5mm Fit/);
+    assert.match(fitBadge(135, 135), /0mm Exact Fit/);
+    assert.match(fitBadge(138, 135), /\+3mm In Fit Window/);
   });
 
   it('retrieves only in-window frames', async () => {
