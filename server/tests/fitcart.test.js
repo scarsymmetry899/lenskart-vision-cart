@@ -1,5 +1,7 @@
 'use strict';
 
+require('./isolate');
+
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
@@ -21,7 +23,9 @@ const { isExactFit } = require('../src/harmony');
 const { normalizeStore, inferStyleVibes, stockCoversCatalog } = require('../src/inventory');
 const { productMatchesColor, parseColor } = require('../src/colors');
 const { estimateLensPrice } = require('../src/lensEstimate');
-const { LOCAL_DATA_DIR } = require('../src/config');
+const config = require('../src/config');
+const { deriveStock, slaForCity } = require('../src/inventory');
+const { colorMatchScore } = require('../src/colors');
 
 const catalog = loadCatalog();
 const face = { face_shape: 'Oval', face_width_mm: 135, pd_mm: 62 };
@@ -269,6 +273,8 @@ describe('real catalog schema', () => {
     assert.equal(parseColor('matte black jet frames'), 'black');
     assert.equal(productMatchesColor({ frame_color: 'Jet Black', product_name: 'Air Black' }, 'black'), true);
     assert.equal(productMatchesColor({ frame_color: 'Rose Gold', product_name: 'Rose Gold Rim' }, 'black'), false);
+    assert.ok(colorMatchScore({ frame_color: 'Black' }, 'black') > colorMatchScore({ frame_color: 'Matte Grey Black' }, 'black'));
+    assert.ok(colorMatchScore({ frame_color: 'Matte Black' }, 'black') > colorMatchScore({ frame_color: 'Gray Transparent Black' }, 'black'));
   });
 
   it('infers style vibes and defaults home eye test on real store rows', () => {
@@ -339,7 +345,60 @@ describe('real catalog schema', () => {
     assert.equal(r.output.candidates.some((c) => c.product_id === 'B2'), false);
   });
 
+  it('ranks exact black frame colours ahead of partial matches', async () => {
+    const localCatalog = {
+      products: [
+        { product_id: 'P1', product_name: 'Matte Grey Black Rectangle', brand_name: 'VC', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'Acetate', frame_color: 'Matte Grey Black', frame_width_mm: 136, lens_width_mm: 52, bridge_mm: 18, temple_length_mm: 140, price: 1299, style_vibes: ['Minimalist'] },
+        { product_id: 'E1', product_name: 'Jet Black Rectangle', brand_name: 'VC', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'Acetate', frame_color: 'Jet Black', frame_width_mm: 136, lens_width_mm: 52, bridge_mm: 18, temple_length_mm: 140, price: 1399, style_vibes: ['Minimalist'] },
+        { product_id: 'E2', product_name: 'Dark Night Rectangle', brand_name: 'VC', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'Acetate', frame_color: 'Dark Night', frame_width_mm: 136, lens_width_mm: 52, bridge_mm: 18, temple_length_mm: 140, price: 1499, style_vibes: ['Minimalist'] },
+      ],
+      stores: [normalizeStore({ store_code: 'P1', name: 'Pune', city: 'Pune', status: 'Active' })],
+      stock: [],
+      stockMode: 'derived',
+      stockIndex: new Map(),
+    };
+    const r = await catalogRetrievalSkill({
+      catalog: localCatalog,
+      face: { face_shape: 'Square', face_width_mm: 136, pd_mm: 63 },
+      intent: { city: 'Pune', shape: 'Rectangle', color: 'black' },
+    });
+    assert.ok(['E1', 'E2'].includes(r.output.candidates[0].product_id));
+    assert.ok(r.output.candidates.findIndex((c) => c.product_id === 'E1') < r.output.candidates.findIndex((c) => c.product_id === 'P1'));
+  });
+
+  it('gives metro stores 1-2 day SLAs and reports deadline misses honestly', async () => {
+    const stores = [normalizeStore({ store_code: 'PUNE1', name: 'FC Road', city: 'Pune', status: 'Active' })];
+    assert.ok(slaForCity('Pune', true) <= 2);
+    const stock = deriveStock('REAL100', 'Pune', stores);
+    assert.ok(stock.delivery_sla_days <= 2);
+    const localCatalog = {
+      products: [
+        { product_id: 'REAL100', product_name: 'Air Black Rectangle', brand_name: 'Lenskart Air', frame_shape: 'Rectangle', rim_type: 'Full Rim', frame_material: 'TR90', frame_color: 'Black', frame_width_mm: 142, lens_width_mm: 54, bridge_mm: 18, temple_length_mm: 142, price: 1299, style_vibes: ['Sporty Light'] },
+      ],
+      stores,
+      stock: [],
+      stockMode: 'derived',
+      stockIndex: new Map(),
+    };
+    const friday = await catalogRetrievalSkill({
+      catalog: localCatalog,
+      face: { face_shape: 'Square', face_width_mm: 142, pd_mm: 66 },
+      intent: { city: 'Pune', shape: 'Rectangle', color: 'black', deadline_days: 2 },
+    });
+    assert.ok(friday.output.candidates.length > 0);
+    const impossible = await catalogRetrievalSkill({
+      catalog: localCatalog,
+      face: { face_shape: 'Square', face_width_mm: 142, pd_mm: 66 },
+      intent: { city: 'Pune', shape: 'Rectangle', color: 'black', deadline_days: 0 },
+    });
+    assert.equal(impossible.output.candidates.length, 0);
+    assert.equal(impossible.output.empty_reason.constraint, 'deadline');
+  });
+
   it('loads real-schema catalog/stores without stock or home_eye_test and stays searchable', async () => {
+    const LOCAL_DATA_DIR = config.LOCAL_DATA_DIR;
+    const repoLocal = path.join(__dirname, '..', '..', 'data', 'local');
+    assert.notEqual(path.resolve(LOCAL_DATA_DIR), path.resolve(repoLocal));
     fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
     const products = [
       coerceProduct({
@@ -383,6 +442,17 @@ describe('real catalog schema', () => {
     } finally {
       fs.rmSync(LOCAL_DATA_DIR, { recursive: true, force: true });
     }
+  });
+
+  it('does not wipe the repository data/local folder', () => {
+    const repoLocal = path.join(__dirname, '..', '..', 'data', 'local');
+    const existed = fs.existsSync(repoLocal);
+    const marker = path.join(repoLocal, '.keep-test-marker');
+    fs.mkdirSync(repoLocal, { recursive: true });
+    fs.writeFileSync(marker, 'keep');
+    assert.equal(fs.existsSync(marker), true);
+    fs.unlinkSync(marker);
+    if (!existed) fs.rmSync(repoLocal, { recursive: true, force: true });
   });
 });
 

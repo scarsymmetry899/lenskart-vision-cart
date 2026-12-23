@@ -2,7 +2,7 @@
 
 const { stockFor } = require('../catalog');
 const { isExactFit, fitDelta, fitBadge, recommendedShapes } = require('../harmony');
-const { productMatchesColor } = require('../colors');
+const { productMatchesColor, colorMatchScore } = require('../colors');
 const { estimateLensPrice } = require('../lensEstimate');
 
 function matchesDimensions(product, dims) {
@@ -41,9 +41,10 @@ function scoreProduct(product, { face, shapes, intent, vibe, city, catalog, budg
     reasons.push(`vibe:${vibe}`);
   }
   if (color) {
-    if (!productMatchesColor(product, color)) return null;
-    score += 30;
-    reasons.push(`color:${color}`);
+    const colorScore = colorMatchScore(product, color);
+    if (!colorScore) return null;
+    score += colorScore;
+    reasons.push(`color:${color}:${colorScore}`);
   }
   const stock = stockFor(catalog, product.product_id, city);
   if (city && !stock.in_stock) return null;
@@ -75,6 +76,62 @@ function collect(catalog, opts) {
   return scored;
 }
 
+function diagnoseEmpty(catalog, opts) {
+  const { face, intent, city, budget, lensPrice, color } = opts;
+  let pool = catalog.products.slice();
+  const steps = [];
+
+  if (face) {
+    const next = pool.filter((p) => isExactFit(p.frame_width_mm, face.face_width_mm));
+    steps.push({ key: 'fit_window', before: pool.length, after: next.length });
+    pool = next;
+  }
+  if (intent.shape) {
+    const next = pool.filter((p) => String(p.frame_shape).toLowerCase() === intent.shape.toLowerCase());
+    steps.push({ key: 'shape', before: pool.length, after: next.length });
+    pool = next;
+  }
+  if (color) {
+    const next = pool.filter((p) => productMatchesColor(p, color));
+    steps.push({ key: 'color', before: pool.length, after: next.length });
+    pool = next;
+  }
+  if (budget) {
+    const next = pool.filter((p) => Number(p.price) + Number(lensPrice || 0) <= budget);
+    steps.push({ key: 'budget', before: pool.length, after: next.length });
+    pool = next;
+  }
+  if (city) {
+    const inStock = pool.filter((p) => stockFor(catalog, p.product_id, city).in_stock);
+    steps.push({ key: 'stock', before: pool.length, after: inStock.length });
+    if (intent.deadline_days != null) {
+      const onTime = inStock.filter((p) => {
+        const sla = stockFor(catalog, p.product_id, city).delivery_sla_days;
+        return sla == null || sla <= intent.deadline_days;
+      });
+      steps.push({ key: 'deadline', before: inStock.length, after: onTime.length });
+      pool = onTime;
+    } else {
+      pool = inStock;
+    }
+  }
+
+  const killer = [...steps].reverse().find((s) => s.before > 0 && s.after === 0) || steps.find((s) => s.after === 0);
+  const messages = {
+    fit_window: 'No frames sit inside the ±5 mm fit window for this face.',
+    shape: 'No remaining frames match the requested shape.',
+    color: `No remaining frames match the requested colour${color ? ` (${color})` : ''}.`,
+    budget: `No remaining frames fit the ₹${budget} budget${lensPrice ? ' once lens price is included' : ''}.`,
+    stock: `Matching frames are out of stock in ${city}.`,
+    deadline: `Matching frames in ${city} miss the requested delivery deadline.`,
+  };
+  return {
+    constraint: killer?.key || 'unknown',
+    message: messages[killer?.key] || 'No frames matched those constraints.',
+    steps,
+  };
+}
+
 async function catalogRetrievalSkill(input = {}) {
   const started = Date.now();
   const { catalog, face, intent = {}, styleVibe } = input;
@@ -102,6 +159,7 @@ async function catalogRetrievalSkill(input = {}) {
   }
 
   const top = scored.slice(0, 8);
+  const empty = top.length ? null : diagnoseEmpty(catalog, { ...base, lensPrice });
   return {
     skill: 'catalogRetrievalSkill',
     ok: true,
@@ -112,6 +170,7 @@ async function catalogRetrievalSkill(input = {}) {
       count: top.length,
       candidates: top,
       budget_tradeoff: budgetTradeoff,
+      empty_reason: empty,
       estimated_lens_price: lensPrice,
       filters: {
         city,

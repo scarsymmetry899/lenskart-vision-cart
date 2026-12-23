@@ -20,9 +20,10 @@ function pushTrace(session, step) {
   });
 }
 
-function replyForRecommend(face, frames, intent, lensOut) {
+function replyForRecommend(face, frames, intent, lensOut, emptyReason) {
   if (!frames.length) {
-    return 'I could not find a frame inside the ±5 mm fit window with those constraints. Try widening budget, city, or style.';
+    const why = emptyReason?.message || 'No frames matched those constraints.';
+    return `${why} Try widening budget, city, colour, or style.`;
   }
   const top = frames[0];
   const lensBit = lensOut?.lens ? ` Lens package: ${lensOut.lens.name} (₹${lensOut.lens.price}).` : '';
@@ -155,7 +156,7 @@ async function runTurn(session, payload = {}) {
     session.pendingHitl = null;
   }
 
-  let reply = replyForRecommend(session.graph.shopperFace, retrieval.output.candidates, intent, rxSkill.output);
+  let reply = replyForRecommend(session.graph.shopperFace, retrieval.output.candidates, intent, rxSkill.output, retrieval.output.empty_reason);
   if (retrieval.output.budget_tradeoff) reply += ` ${retrieval.output.budget_tradeoff}`;
   if (rxSkill.output.needs_home_eye_test) {
     reply += home?.output.available
@@ -194,9 +195,10 @@ async function runTurn(session, payload = {}) {
         face: session.graph.shopperFace,
         lens: rxSkill.output.lens,
       });
-      session.economics.gemini_calls = Number(session.economics.gemini_calls || 0) + 1;
-      session.economics.gemini_model = enhanced?.model_tier || process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+      session.economics.gemini_model = enhanced?.model_tier || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
       if (enhanced?.ok && enhanced.text) {
+        session.economics.gemini_calls = Number(session.economics.gemini_calls || 0) + 1;
+        session.economics.gemini_live = true;
         reply = `${enhanced.text} ${reply}`;
         modelTier = enhanced.model_tier;
         geminiCost = enhanced.cost_inr;
@@ -208,6 +210,8 @@ async function runTurn(session, payload = {}) {
           output: { text: enhanced.text },
         });
       } else {
+        session.economics.gemini_failures = Number(session.economics.gemini_failures || 0) + 1;
+        session.economics.gemini_live = Boolean(session.economics.gemini_calls);
         record({
           skill: 'geminiEnhance',
           latency_ms: enhanced?.latency_ms || 0,
@@ -413,8 +417,10 @@ function assemble(session, extra) {
       last_turn_cost_inr: extra.cost || null,
       model_tier: extra.modelTier || 'deterministic',
       gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
-      gemini_model: session.economics.gemini_model || process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      gemini_model: session.economics.gemini_model || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
       gemini_calls: Number(session.economics.gemini_calls || 0),
+      gemini_live: Boolean(session.economics.gemini_live && session.economics.gemini_calls),
+      gemini_failures: Number(session.economics.gemini_failures || 0),
     },
     catalogSource: extra.catalog?.source,
     messages: session.messages,

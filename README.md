@@ -2,7 +2,7 @@
 
 Agentic eyewear shopping for the **Lenskart × GrowthX Vision Hack, Track 04**. FitCart scans a face, retrieves frames inside a ±5 mm true-size window, auto-selects lens packages, and checks out through a verified cart with an independent policy guard.
 
-The app runs with **one command** on the synthetic demo catalog. No API key is required. If `GEMINI_API_KEY` is present, replies can be lightly rewritten by Gemini (`GEMINI_MODEL`, default `gemini-2.0-flash`, with `gemini-2.0-flash-lite` fallback); skills, retrieval, pricing, and guardrails stay deterministic.
+The app runs with **one command** on the synthetic demo catalog. No API key is required. If `GEMINI_API_KEY` is present, replies can be lightly rewritten by Gemini (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`, with `gemini-2.5-flash-lite` fallback); skills, retrieval, pricing, and guardrails stay deterministic.
 
 ## 1-command run
 

@@ -45,11 +45,26 @@ function parseColor(text) {
 
 function productMatchesColor(product, requested) {
   if (!requested) return true;
-  const want = canonicalizeColor(requested);
-  const aliases = COLOR_ALIASES[want] || [want];
-  const hay = `${product.frame_color || ''} ${product.product_name || ''}`.toLowerCase();
-  if (want === 'gold' && hay.includes('rose gold')) return false;
-  return aliases.some((alias) => hay.includes(alias)) || canonicalizeColor(product.frame_color) === want;
+  return colorMatchScore(product, requested) > 0;
 }
 
-module.exports = { COLOR_ALIASES, canonicalizeColor, parseColor, productMatchesColor };
+function colorMatchScore(product, requested) {
+  if (!requested) return 0;
+  const want = canonicalizeColor(requested);
+  const aliases = COLOR_ALIASES[want] || [want];
+  const frameColor = String(product.frame_color || '').toLowerCase().trim();
+  const name = String(product.product_name || '').toLowerCase();
+  if (want === 'gold' && (frameColor.includes('rose gold') || name.includes('rose gold'))) return 0;
+
+  if (aliases.some((alias) => frameColor === alias)) return 40;
+
+  const otherColorWords = ['grey', 'gray', 'transparent', 'crystal', 'blue', 'gold', 'brown', 'tortoise', 'gunmetal', 'green', 'red', 'pink'];
+  const hasWantInFrame = aliases.some((alias) => frameColor.includes(alias));
+  const hasOther = otherColorWords.some((word) => word !== want && frameColor.includes(word) && !(want === 'black' && word === 'gold' && frameColor.includes('rose gold')));
+  if (hasWantInFrame && hasOther) return 12;
+  if (hasWantInFrame) return 28;
+  if (aliases.some((alias) => name.includes(alias))) return 18;
+  return 0;
+}
+
+module.exports = { COLOR_ALIASES, canonicalizeColor, parseColor, productMatchesColor, colorMatchScore };

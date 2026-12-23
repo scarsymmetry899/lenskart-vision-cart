@@ -53,9 +53,10 @@ export default function Inspector({
       <section className="mt-5 rounded-2xl bg-mist p-4">
         <h3 className="font-semibold text-navy">Unit economics</h3>
         <p className="text-sm text-slate-600 mt-1">
-          Turns {economics?.turns || 0} · Cost ₹{economics?.cost_inr || 0} · Gemini {economics?.gemini_enabled ? 'on' : 'off'}
+          Turns {economics?.turns || 0} · Cost ₹{economics?.cost_inr || 0} · Gemini {economics?.gemini_live ? 'live' : economics?.gemini_enabled ? 'keyed' : 'off'}
           {economics?.gemini_model ? ` · ${economics.gemini_model}` : ''}
-          {economics?.gemini_calls != null ? ` · ${economics.gemini_calls} calls` : ''}
+          {economics?.gemini_calls != null ? ` · ${economics.gemini_calls} successful calls` : ''}
+          {economics?.gemini_failures ? ` · ${economics.gemini_failures} failed` : ''}
         </p>
         {guard && (
           <p className={guard.verdict === 'GUARD_BLOCKED' ? 'badge-guard mt-2' : 'badge-verified mt-2'}>

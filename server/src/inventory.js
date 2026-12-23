@@ -23,8 +23,7 @@ function isMetro(city) {
 function slaForCity(city, hasStore) {
   const h = hash32(`sla:${city}`);
   if (!hasStore) return 3 + (h % 3); // warehouse 3–5
-  if (isMetro(city)) return 1 + (h % 3); // metro 1–3
-  return 1 + (h % 3); // city store 1–3
+  return 1 + (h % 2); // active city/metro stores: 1–2 day local dispatch
 }
 
 function truthy(value) {
@@ -96,7 +95,8 @@ function deriveStock(productId, city, stores) {
   const cityStores = key ? (cities.get(key) || []) : [];
   const hasStore = cityStores.some((s) => isActiveStatus(s.status));
   const h = hash32(`${productId}|${key || 'warehouse'}`);
-  const qty = 2 + (h % 7);
+  const outOfStock = (h % 19) === 0;
+  const qty = outOfStock ? 0 : 2 + (h % 7);
   const sla = slaForCity(city || 'warehouse', hasStore || !city);
   return {
     qty,

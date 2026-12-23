@@ -31,7 +31,7 @@ function createApp() {
       stores: catalog.stores.length,
       stock_mode: catalog.stockMode,
       gemini: Boolean(process.env.GEMINI_API_KEY),
-      gemini_model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      gemini_model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
       storage: storageInfo(),
     });
   });
@@ -163,8 +163,10 @@ function createApp() {
       economics: {
         ...session.economics,
         gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
-        gemini_model: session.economics.gemini_model || process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+        gemini_model: session.economics.gemini_model || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
         gemini_calls: Number(session.economics.gemini_calls || 0),
+        gemini_live: Boolean(session.economics.gemini_live && session.economics.gemini_calls),
+        gemini_failures: Number(session.economics.gemini_failures || 0),
       },
       pendingHitl: session.pendingHitl,
       messages: session.messages,

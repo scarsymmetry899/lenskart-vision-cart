@@ -27,8 +27,10 @@ function createSession(id) {
       cost_inr: 0,
       latency_ms: 0,
       gemini_enabled: Boolean(process.env.GEMINI_API_KEY),
-      gemini_model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      gemini_model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
       gemini_calls: 0,
+      gemini_live: false,
+      gemini_failures: 0,
     },
     ttsMuted: false,
   };

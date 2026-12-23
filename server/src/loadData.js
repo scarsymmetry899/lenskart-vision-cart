@@ -3,7 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { LOCAL_DATA_DIR } = require('./config');
+const config = require('./config');
 const { normalizeStore, normalizeStockRow, inferStyleVibes } = require('./inventory');
 
 function parseArgs(argv) {
@@ -95,6 +95,7 @@ function loadFile(file) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
+  const LOCAL_DATA_DIR = config.LOCAL_DATA_DIR;
   fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
   const summary = {};
 

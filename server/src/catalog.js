@@ -2,7 +2,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { DEMO_CATALOG, LOCAL_DATA_DIR } = require('./config');
+const { DEMO_CATALOG } = require('./config');
+const config = require('./config');
 const {
   normalizeStore,
   normalizeStockRow,
@@ -43,10 +44,11 @@ function indexStock(stock) {
 
 function loadCatalog() {
   const demo = JSON.parse(fs.readFileSync(DEMO_CATALOG, 'utf8'));
-  const localCatalog = readJsonIfExists(path.join(LOCAL_DATA_DIR, 'catalog.json'));
-  const localStores = readJsonIfExists(path.join(LOCAL_DATA_DIR, 'stores.json'));
-  const localStock = readJsonIfExists(path.join(LOCAL_DATA_DIR, 'stock.json'));
-  const localCustomers = readJsonIfExists(path.join(LOCAL_DATA_DIR, 'customers.json'));
+  const localDir = config.LOCAL_DATA_DIR;
+  const localCatalog = readJsonIfExists(path.join(localDir, 'catalog.json'));
+  const localStores = readJsonIfExists(path.join(localDir, 'stores.json'));
+  const localStock = readJsonIfExists(path.join(localDir, 'stock.json'));
+  const localCustomers = readJsonIfExists(path.join(localDir, 'customers.json'));
 
   const usingLocal = Boolean(localCatalog);
   const products = (usingLocal ? asArray(localCatalog, 'products') : demo.products).map(enrichProduct);
