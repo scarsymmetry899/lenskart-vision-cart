@@ -287,7 +287,7 @@ export default function App() {
       </header>
 
       <div className="mx-auto max-w-[1380px] px-4 pt-4 lg:px-6">
-        <ol className="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold text-slate-500">
+        <ol className="flex flex-wrap gap-2 pb-1 text-xs font-semibold text-slate-500">
           {journey.map((label, idx) => (
             <li key={label} className={`whitespace-nowrap rounded-full px-3 py-2 ${journeyStep === idx + 1 ? 'bg-obsidian text-white' : 'bg-white'}`}>
               {label}
